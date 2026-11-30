@@ -18,5 +18,6 @@
     <title>Gerenciamento comercial</title>
 </head>
 
-<body style="background-color: lightblue;">
+<!-- <body style="background-color: lightblue;"> -->
+    <body>
 

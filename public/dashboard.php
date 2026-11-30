@@ -12,7 +12,8 @@ $sqlTotal = "SELECT id FROM tb_fornecedores";
 $qrTotal = $link->query($sqlTotal);
 $numTotalFornece = $qrTotal->num_rows;
 
-$numTotalpedEntre = 0;
+$numTotalarecebe = 0;
+$numTotalapagar = 0;
 
 if (isset($_SESSION['usuario'])):
     $usuario = $_SESSION['usuario'];
@@ -36,7 +37,7 @@ endif;
             <!-- <h5>Seja bem-vindo(a) Caro Usuário</h5>  -->
             <!-- Alterar a partir das rows -->
             <div class="row" style="width: 100%; padding-top: 40px;">
-                <div class="card text-bg-danger mb-3" style="max-width: 18rem; margin-left: 100px; margin-right: 100px">
+                <div class="card text-bg-success mb-3" style="max-width: 18rem; margin-left: 100px; margin-right: 100px">
                     <div class="card-header">Clientes</div>
                     <div class="card-body">
                         <h5 class="card-title">Ativos</h5>
@@ -63,17 +64,27 @@ endif;
                         </p>
                     </div>
                 </div>
-            </div>    
-            <div class="row" style="width: 100%; padding-top: 40px;"></div>
-                <div class="card text-bg-success mb-3" style="max-width: 18rem; margin-left: 90px; margin-right: 100px">
-                    <div class="card-header">Pedidos</div>
+            </div>
+            <div class="row" style="width: 100%; padding-top: 40px;">
+                <div class="card text-bg-success mb-3" style="max-width: 18rem; margin-left: 100px; margin-right: 100px">
+                    <div class="card-header">Contas</div>
                     <div class="card-body">
-                        <h5 class="card-title">Entregues</h5>
+                        <h5 class="card-title">A receber</h5>
                         <p class="card-text">
-                        <h3><?php echo $numTotalpedEntre; ?></h3>
+                        <h3><?php echo $numTotalarecebe; ?></h3>
                         </p>
                     </div>
                 </div>
+                <div class="card text-bg-danger mb-3" style="max-width: 18rem; margin-right: 100px">
+                    <div class="card-header">Contas</div>
+                    <div class="card-body">
+                        <h5 class="card-title">A pagar</h5>
+                        <p class="card-text">
+                        <h3><?php echo $numTotalapagar; ?></h3>
+                        </p>
+                    </div>
+                </div>
+
             </div>
         </div>
     </div>

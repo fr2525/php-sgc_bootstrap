@@ -2,28 +2,24 @@
 ?>
 
 <?php include_once('../includes/menu.inc.php')
-
-    // 038.934.691/0001-73  - CNPJ
-    // 570.341.928-04 - CPF
+// 038.934.691/0001-73  - CNPJ
+// 570.341.928-04 - CPF
 ?>
 
-<div class="row container" style="width: 90%">
-    <div class="col s12">
-        <div class="col s9" style="text-align: left;">
-            <h5 class="light">Lista de Clientes</h5>
+<div class="container text-center">
+    <div class="d-flex justify-content-between align-items-center bg-light p-3">
+        <!-- Conteúdo do lado esquerdo (um texto, por exemplo) -->
+        <div>
+            <span class="fw-bold">Lista de Clientes</span>
         </div>
-        <div class="col s3" style="padding: 15px 0px 0px 0px;">
-            <a href="novocli.php" class="waves-effect waves-light btn-small right">Novo</a>
+        <!-- Botão do lado direito -->
+        <div>
+            <a href="novocli.php" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true">Novo</a>
         </div>
-
-    </div>
-    <div class="col s12">
-        <br>
-        <hr>
     </div>
 
-    <div class="col s12">
-        <table class="striped">
+    <div class="col-12">
+        <table class="table table-striped">
             <thead>
                 <tr>
                     <th>CPF/CNPJ</th>
@@ -31,7 +27,6 @@
                     <th>Email</th>
                     <th>Celular</th>
                     <th>Ações</th>
-
                 </tr>
             </thead>
             <tbody>

@@ -11,7 +11,7 @@ $inicio     = ($quantidade * $pagina) - $quantidade;
 $sqlTotal   = "SELECT id FROM tb_fornecedores";
 
 //Monta o SQL com LIMIT para exibição dos dados  
-$strsql ="select id, cpf_cnpj, nome, endereco, cidade,estado,email, celular from tb_fornecedores ORDER BY nome LIMIT $inicio, $quantidade";
+$strsql ="select id, cpf_cnpj, nome, endereco, cidade,estado,email,celular from tb_fornecedores ORDER BY nome LIMIT $inicio, $quantidade";
 //Executa o SQL
 $querySelect = $link->query($strsql);
 
