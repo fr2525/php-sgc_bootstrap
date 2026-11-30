@@ -1,5 +1,7 @@
 <?php
 include_once 'conexao.php';
+include_once('../funcoes.php');
+
 
 //A quantidade de valor a ser exibida
 $quantidade = 6;
@@ -18,7 +20,7 @@ $querySelect = $link->query($strsql);
 while ($registros = $querySelect->fetch_assoc()):
 
     $id = $registros['id'];
-    $cpf_cnpj = $registros['cpf_cnpj'];
+    $cpf_cnpj = formatarCpfCnpj($registros['cpf_cnpj']);
     $nome = $registros['nome'];
     $endereco = $registros['endereco'];
     $cidade = trim($registros['cidade'])  . '/' . trim($registros['estado']);
@@ -45,7 +47,6 @@ while ($registros = $querySelect->fetch_assoc()):
 
     echo "</tr>";
 endwhile;
-
 
 include_once 'paginacao.php';
 
