@@ -6,10 +6,7 @@
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-    <!--Import materialize.css-->
-    <link rel="stylesheet" href="../libs/materialize/css/materialize.min.css" /> 
-    <link rel="stylesheet" href="../libs/materialize/css/estilos.css" /> 
-    <link rel="stylesheet" href="../libs/infosis.css" /> 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
         
     <link rel="shorcut icon" href="imagens/Favicon.png" type="image/x-png" />
 
@@ -18,7 +15,6 @@
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     
-   <!-- <script type="text/javascript" src="../libs/materialize/js/funcoes.js"></script> -->
     <title>Gerenciamento comercial</title>
 </head>
 
