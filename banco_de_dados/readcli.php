@@ -1,5 +1,6 @@
 <?php
 include_once 'conexao.php';
+include_once '../funcoes.php';
 
 //A quantidade de valor a ser exibida
 $quantidade = 6;
@@ -19,14 +20,13 @@ while($registros = $querySelect->fetch_assoc()) {
 
         $nome = $registros['nome'];
         $email = $registros['email'];
-        $celular = $registros['celular'];
-
+        $celular = formatarCelular($registros['celular']);
+        
         $id = $registros['id'];
-        $cpf_cnpj = $registros['cpf_cnpj'];
+        $cpf_cnpj = formatarCpfCnpj($registros['cpf_cnpj']);
         $nome = $registros['nome'];
         $email = $registros['email'];
-        $celular = $registros['celular'];
-
+        
         echo "<tr>";
         echo "<td>$cpf_cnpj</td>";
         echo "<td>$nome</td>";

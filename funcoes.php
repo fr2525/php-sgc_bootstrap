@@ -420,4 +420,29 @@ function formatarCpfCnpj(?string $documento): string
   return $documento;
 }
 
+
+function formatarCelular(string $numero): string
+{
+    $digitos = preg_replace('/\D/', '', $numero);
+    
+    if (strlen($digitos) === 11) {
+        $numero = preg_replace('/(\d{2})(\d{5})(\d{4})/', '($1) $2-$3', $digitos);
+        return $numero;
+        // return preg_replace('/(\d{2})(\d{5})(\d{4})/', '($1) $2-$3', $digitos);
+    }
+
+    if (strlen($digitos) === 10) {
+        $numero = preg_replace('/(\d{2})(\d{4})(\d{4})/', '($1) $2-$3', $digitos);
+        // return preg_replace('/(\d{2})(\d{4})(\d{4})/', '($1) $2-$3', $digitos);
+        return $numero;
+    }
+
+    return $numero;
+}
+
+// Exemplos de uso:
+//echo formatarCelular('49999998888');        // (49) 99999-8888
+//echo formatarCelular('(49) 99999-8888');      // (49) 99999-8888
+//echo formatarCelular('4933332222');           // (49) 3333-2222
+
 ?>

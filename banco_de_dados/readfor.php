@@ -25,7 +25,7 @@ while ($registros = $querySelect->fetch_assoc()):
     $endereco = $registros['endereco'];
     $cidade = trim($registros['cidade'])  . '/' . trim($registros['estado']);
     $email = $registros['email'];
-    $celular = $registros['celular'];
+    $celular = formatarCelular($registros['celular']);
 
     echo "<tr>";
     echo "<td>$cpf_cnpj</td>";

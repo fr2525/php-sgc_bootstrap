@@ -85,7 +85,7 @@ endif;
 
         <!-- Campo CPF  -->
         <div class="col-3">
-          <label for="cpf" class="form-label">CPF</label>
+          <label for="cpf" class="form-label">CPF/CNPJ</label>
           <input type="text" class="form-control" id="cpf" placeholder="CPF">
         </div>
 

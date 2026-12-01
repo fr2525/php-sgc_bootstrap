@@ -3,7 +3,6 @@
 <?php include_once('../includes/menu.inc.php')
 ?>
 
-
 <div class="container text-center">
     <div class="d-flex justify-content-between align-items-center bg-light p-3">
         <!-- Conteúdo do lado esquerdo (um texto, por exemplo) -->
