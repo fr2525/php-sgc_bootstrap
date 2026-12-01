@@ -4,6 +4,7 @@ include_once '../includes/header.inc.php';
 include_once '../includes/menu.inc.php';
 
 include_once('../banco_de_dados/conexao.php');
+include_once '../funcoes.php';
 
 $id = filter_input(INPUT_GET, 'id', FILTER_SANITIZE_NUMBER_INT);
 $_SESSION['id'] = $id;
@@ -14,7 +15,7 @@ $querySelect = $link->query("select id,cpf_cnpj,nome,endereco,numero
 
 while ($registros = $querySelect->fetch_assoc()):
     $id = $registros['id'];
-    $cpf_cnpj = $registros['cpf_cnpj'];
+    $cpf_cnpj = formatarCpfCnpj($registros['cpf_cnpj']);
     $nome = $registros['nome'];
     $endereco = $registros['endereco'];
     $numero = $registros['numero'];
@@ -24,7 +25,7 @@ while ($registros = $querySelect->fetch_assoc()):
     $estado = $registros['estado'];
     $cep = $registros['cep'];
     $email = $registros['email'];
-    $celular = $registros['celular'];
+    $celular = formatarCelular($registros['celular']);
 endwhile;
 
 ?>

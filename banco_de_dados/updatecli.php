@@ -25,11 +25,12 @@ echo $str_sql;
 
 $queryUpdate = $link->query($str_sql);
 $affected_rows = mysqli_affected_rows($link);
-//echo 'affected_rows = ' . $affected_rows;
-//exit();
-//if ($affected_rows > 0 ):
-    header("Location: ../public/lista_clientes.php");
-//endif;    
-
+if ($affected_rows > 0) {
+    $_SESSION['msg'] = "<h5><p class='center green-text'>" . "Alteração efetuada com sucesso" . "</p></h5>";
+    header("Location: ../public/editarCli.php?id=$id");
+} else {
+    $_SESSION['msg'] = "<h5><p class='center green-text'>" . "Nada a alterar" . "</p></h5>";
+    header("Location: ../public/editarCli.php?id=$id");
+}    
 ?>
 
