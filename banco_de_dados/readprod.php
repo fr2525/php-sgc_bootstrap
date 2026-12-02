@@ -28,14 +28,14 @@ while ($registros = $querySelect->fetch_assoc()):
     echo "<tr>";
     echo "<td>$descricao</td>";
     echo "<td>$unidade</td>";
-    echo "<td>$estoque</td>";
-    echo "<td>$prevenda1</td>";
-    echo "<td>$prevenda2</td>";
+    echo "<td style='text-align: right'>$estoque</td>";
+    echo "<td style='text-align: right'>$prevenda1</td>";
+    echo "<td style='text-align: right'>$prevenda2</td>";
 
-    echo "<td><a href='editarProd.php?id=$id'><i class='material-icons'>edit</i></td>";
+    echo "<td style='text-align: right'><a href='editarProd.php?id=$id'><i class='material-icons'>edit</i></td>";
     //echo "<td><a href='banco_de_dados/deleteCli.php?id=$id'><i class='material-icons'>delete</i></td>";
 
-    echo "<td><a href='../banco_de_dados/deleteProd.php?id=";
+    echo "<td style='text-align: right'><a href='../banco_de_dados/deleteProd.php?id=";
     echo $id."&tabela=tb_grupos&retorno=lista_Produtos.php' " ;
     echo ' OnClick="javascript:return confirm(\'Deseja mesmo excluir o produto \n marca: '.$descricao . ' ?\');">';
     echo "<i class='material-icons'>delete</i>";

@@ -69,6 +69,7 @@ endif;
       <span class="fw-bold">Novo Fornecedor</span>
     </div>
   </div>
+  
   <div class="container border"  style="background-color: #e0d9c0;">
     <form action="../banco_de_dados/createfor.php" id="formFornece" method="post">
 

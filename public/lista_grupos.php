@@ -24,7 +24,7 @@
                     <th>Descrição</th>
                     <th style='text-align: right'>% Lucro 1</th>
                     <th style='text-align: right'>% Lucro 2</th>
-                    <th style='text-align: right'>Ações</th>
+                    <th style='text-align: center' colspan="2">Ações</th>
                 </tr>
             </thead>
             <tbody>

@@ -26,7 +26,7 @@
                     <th>Nome</th>
                     <th>Email</th>
                     <th>Celular</th>
-                    <th>Ações</th>
+                    <th style='text-align: center' colspan="2">Ações</th>
                 </tr>
             </thead>
             <tbody>

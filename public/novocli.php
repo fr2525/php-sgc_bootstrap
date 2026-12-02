@@ -148,6 +148,7 @@ endif;
           <input type="email" class="form-control" id="email" placeholder="nome@exemplo.com">
         </div>
 
+      <!-- Botões  -->
       </div>
       <div class="container mb-4">
         <button type="submit" class="btn btn-primary">Enviar</button>
