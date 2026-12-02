@@ -3,7 +3,7 @@ session_start();
 include_once 'conexao.php';
 include_once '../valida.php';
 
-$cpf_cnpj  = filter_input(INPUT_POST, 'cpf_cnpj', FILTER_SANITIZE_NUMBER_INT);
+$cpf_cnpj  = preg_replace('/\D/', '', filter_input(INPUT_POST, 'cpf_cnpj', FILTER_SANITIZE_NUMBER_INT));
 $nome    = filter_input(INPUT_POST, 'nome', FILTER_SANITIZE_SPECIAL_CHARS);
 $endereco    = filter_input(INPUT_POST, 'endereco', FILTER_SANITIZE_SPECIAL_CHARS);
 $numero    = filter_input(INPUT_POST, 'numero', FILTER_SANITIZE_SPECIAL_CHARS);
@@ -13,7 +13,7 @@ $cidade    = filter_input(INPUT_POST, 'cidade', FILTER_SANITIZE_SPECIAL_CHARS);
 $estado    = filter_input(INPUT_POST, 'estado', FILTER_SANITIZE_SPECIAL_CHARS);
 $cep    = filter_input(INPUT_POST, 'cep', FILTER_SANITIZE_SPECIAL_CHARS);
 $email   = filter_input(INPUT_POST, 'email', FILTER_VALIDATE_EMAIL);
-$celular  = filter_input(INPUT_POST, 'celular', FILTER_SANITIZE_SPECIAL_CHARS);
+$celular  = preg_replace('/\D/', '', filter_input(INPUT_POST, 'celular', FILTER_SANITIZE_SPECIAL_CHARS));
 
 
 $_SESSION['cpf_cnpj'] = $cpf_cnpj;
@@ -43,11 +43,13 @@ if (filter_var($email, FILTER_VALIDATE_EMAIL) == false) {
     exit;
 }
 
+/*
 if(validaCelular($celular) == false) :
     $_SESSION['msg'] = "<h5><p class='center red-text'>" . "Número de celular inválido" . "</p></h5>";
     header("Location: ../public/novocli.php");
     exit;
 endif;
+*/
 
 $querySelect = $link->query("SELECT cpf_cnpj from tb_clientes where cpf_cnpj = '$cpf_cnpj'");
 
