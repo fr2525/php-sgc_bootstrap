@@ -19,20 +19,22 @@ $str_sql = "update tb_grupos SET descricao = '$descricao' ,indlucro1 ='$indlucro
 
 
 $queryUpdate = $link->query($str_sql);
-
-if (!$queryUpdate) {
-    echo "Erro no update: " . $link->error;
-}
-
 $affected_rows = mysqli_affected_rows($link);
 
-if ($affected_rows > 0) {
-    $_SESSION['msg'] = "<h5><p class='center green-text'>" . "Alteração efetuada com sucesso" . "</p></h5>";
+if ($affected_rows == -1) {
+    $_SESSION['msg'] = "<h5><p class='center green-text'>" . "Problemas na atualização" . "</p></h5>";
     header("Location: ../public/editarGrupo.php?id=$id");
 } else {
-    $_SESSION['msg'] = "<h5><p class='center green-text'>" . "Nada a alterar" . "</p></h5>";
-    header("Location: ../public/editarGrupo.php?id=$id");
-    
+    if ($affected_rows > 0) {
+        $_SESSION['msg'] = "<h5><p class='center green-text'>" . "Alteração efetuada com sucesso" . "</p></h5>";
+        header("Location: ../public/editarGrupo.php?id=$id");
+    } else {
+        // Nada a alterar 
+        echo "<script>
+                alert('Nada a alterar!');
+                window.location.href = '../public/lista_grupos.php';
+              </script>";
+    }
 }
 
 ?>

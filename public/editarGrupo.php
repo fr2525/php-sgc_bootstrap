@@ -36,7 +36,7 @@ endwhile;
                 <div class="input-field col-8">
                     <label for="descricao">Descrição</label>
                     <input type="text" class="form-control" name="descricao" id="descricao"
-                        value="<?php echo $descricao ?>" maxlength="30" required="" autofocus>
+                        value="<?php echo $descricao ?>" maxlength="100" required="" autofocus>
 
                 </div>
 
