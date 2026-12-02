@@ -8,10 +8,14 @@ include_once '../funcoes.php';
 
 $id = filter_input(INPUT_GET, 'id', FILTER_SANITIZE_NUMBER_INT);
 $_SESSION['id'] = $id;
-$querySelect = $link->query("select id,cpf_cnpj,nome,endereco,numero
+
+$str_sql = "select id,cpf_cnpj,nome,endereco,numero
                         ,complemento,bairro,cidade,estado
                         ,cep,email,celular 
-                        from tb_clientes where id='$id'");
+                        from tb_clientes where id=" . $id ."";
+
+
+$querySelect = $link->query($str_sql);
 
 while ($registros = $querySelect->fetch_assoc()):
     $id = $registros['id'];
@@ -44,10 +48,9 @@ endwhile;
     </div>
     <div class="container border" style="background-color: #e0d9c0;">
         <form action="../banco_de_dados/updateCli.php" id="formEditarCliente" method="post">
-
             <div class="row mb-4">
                 <!-- Campo Nome -->
-                <div class="col-6">
+                <div class="input-field col-6">
                     <label for="nome" class="form-label">Nome</label>
                     <input type="text" class="form-control" name="nome" id="nome" value="<?php echo $nome ?>"
                         maxlength="60" required autofocus>
@@ -113,7 +116,7 @@ endwhile;
 
             </div>
             <!-- Campo email -->
-            <div class="input-field col s12">
+            <div class="input-field col-12">
                 <!-- <i class="material-icons prefix">email</i> -->
                 <label for="email">E-mail</label>
                 <input type="text" class="form-control" name="email" id="email" value="<?php echo $email ?>"

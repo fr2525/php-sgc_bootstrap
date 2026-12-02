@@ -1,31 +1,30 @@
-<?php include_once('../includes/header.inc.php')
+<?php 
+    include_once('../includes/header.inc.php');
+    include_once('../includes/menu.inc.php')
 ?>
 
-<?php include_once('../includes/menu.inc.php')
-?>
+<div class="container text-center">
+ 
 
-<div class="row container" style="width: 90%">
-    <div class="col s12">
-        <div class="col s9" style="text-align: left;">
-            <h5 class="light">Lista de Grupos de produtos</h5>
+   <div class="d-flex justify-content-between align-items-center bg-light p-3">
+        <!-- Conteúdo do lado esquerdo (um texto, por exemplo) -->
+        <div>
+            <span class="fw-bold">Lista de Grupos de produtos</span>
         </div>
-        <div class="col s3" style="padding: 15px 0px 0px 0px;">
-            <a href="novogrupo.php" class="waves-effect waves-light btn-small right">Novo</a>
+        <!-- Botão do lado direito -->
+        <div>
+            <a href="novogrupo.php" class="btn btn-primary" tabindex="-1" role="button" aria-disabled="true">Novo</a>
         </div>
+    </div>
 
-    </div>
-    <div class="col s12">
-        <br>
-        <hr>
-    </div>
-    <div class="col s12">
-        <table class="striped">
+    <div class="col-12">
+        <table class="table table-striped">
             <thead>
                 <tr>
                     <th>Descrição</th>
-                    <th>% Lucro 1</th>
-                    <th>% Lucro 2</th>
-                    <th>Ações</th>
+                    <th style='text-align: right'>% Lucro 1</th>
+                    <th style='text-align: right'>% Lucro 2</th>
+                    <th style='text-align: right'>Ações</th>
                 </tr>
             </thead>
             <tbody>

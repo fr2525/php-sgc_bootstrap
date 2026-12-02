@@ -3,7 +3,7 @@ session_start();
 include_once 'conexao.php';
 include_once '../valida.php';
 
-$cpf_cnpj  = filter_input(INPUT_POST, 'cpf_cnpj',  FILTER_SANITIZE_SPECIAL_CHARS);
+$cpf_cnpj  = preg_replace('/\D/', '', filter_input(INPUT_POST, 'cpf_cnpj',  FILTER_SANITIZE_SPECIAL_CHARS));
 $nome    = filter_input(INPUT_POST, 'nome', FILTER_SANITIZE_SPECIAL_CHARS);
 $endereco    = filter_input(INPUT_POST, 'endereco', FILTER_SANITIZE_SPECIAL_CHARS);
 $bairro    = filter_input(INPUT_POST, 'bairro', FILTER_SANITIZE_SPECIAL_CHARS);
@@ -12,7 +12,7 @@ $estado  = filter_input(INPUT_POST, 'estado', FILTER_SANITIZE_SPECIAL_CHARS);
 $cep    = filter_input(INPUT_POST, 'cep', FILTER_SANITIZE_SPECIAL_CHARS);
 $email   = filter_input(INPUT_POST, 'email', FILTER_VALIDATE_EMAIL);
 $telefone  = filter_input(INPUT_POST, 'telefone', FILTER_SANITIZE_SPECIAL_CHARS);
-$celular  = filter_input(INPUT_POST, 'celular', FILTER_SANITIZE_SPECIAL_CHARS);
+$celular  = preg_replace('/\D/', '', filter_input(INPUT_POST, 'celular', FILTER_SANITIZE_SPECIAL_CHARS));
 
 $_SESSION['cpf_cnpj'] = $cpf_cnpj;
 

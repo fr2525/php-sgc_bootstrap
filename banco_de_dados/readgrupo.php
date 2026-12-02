@@ -24,13 +24,13 @@ while ($registros = $querySelect->fetch_assoc()):
     
     echo "<tr>";
     echo "<td>$descricao</td>";
-    echo "<td>$indlucro1</td>";
-    echo "<td>$indlucro2</td>";
+    echo "<td style='text-align: right'>$indlucro1</td>";
+    echo "<td style='text-align: right'>$indlucro2</td>";
 
-    echo "<td><a href='editarGrupo.php?id=$id'><i class='material-icons'>edit</i></td>";
+    echo "<td style='text-align: right'><a href='editarGrupo.php?id=$id'><i class='material-icons'>edit</i></td>";
     //echo "<td><a href='banco_de_dados/deleteCli.php?id=$id'><i class='material-icons'>delete</i></td>";
 
-    echo "<td><a href='../banco_de_dados/deletegrupo.php?id=";
+    echo "<td style='text-align: right'><a href='../banco_de_dados/deletegrupo.php?id=";
     echo $id."&tabela=tb_grupos&retorno=lista_grupos.php' " ;
     echo ' OnClick="javascript:return confirm(\'Deseja mesmo excluir o grupo \n marca: '.$descricao . ' ?\');">';
     echo "<i class='material-icons'>delete</i>";
