@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 16/11/2026 às 02:13
+-- Tempo de geração: 02/12/2026 às 20:41
 -- Versão do servidor: 10.11.16-MariaDB
 -- Versão do PHP: 8.5.12
 
@@ -20,6 +20,31 @@ SET time_zone = "+00:00";
 --
 -- Banco de dados: `dbsgc`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura para tabela `cliente`
+--
+
+CREATE TABLE `cliente` (
+  `IDCLIENTE` int(11) NOT NULL,
+  `NOME` varchar(50) DEFAULT '0',
+  `ENDERECO` varchar(50) DEFAULT '0',
+  `CIDADE` varchar(50) DEFAULT '0',
+  `ESTADO` char(2) DEFAULT '0',
+  `CELULAR` varchar(14) DEFAULT '0',
+  `CEP` varchar(9) DEFAULT '0'
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Despejando dados para a tabela `cliente`
+--
+
+INSERT INTO `cliente` (`IDCLIENTE`, `NOME`, `ENDERECO`, `CIDADE`, `ESTADO`, `CELULAR`, `CEP`) VALUES
+(1, 'tttt', 'rua do sol', 'CAMPINA GRANDE', 'PB', '(99)9999-9999', '11111-888'),
+(3, 'Carl Gustav Jung', 'Rua do Sol', 'São Paulo', 'SP', '(88)8888-8888', '44444-444'),
+(5, 'Maria', 'Rua Principal', 'São Luís', 'MA', '(98)9999-9999', '66666-999');
 
 -- --------------------------------------------------------
 
@@ -140,6 +165,7 @@ CREATE TABLE `tb_clientes` (
   `cep` varchar(9) NOT NULL,
   `email` varchar(60) NOT NULL,
   `celular` varchar(15) NOT NULL,
+  `ativo` bit(1) NOT NULL DEFAULT b'1',
   `operador` int(11) DEFAULT NULL,
   `datatual` date DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
@@ -148,16 +174,15 @@ CREATE TABLE `tb_clientes` (
 -- Despejando dados para a tabela `tb_clientes`
 --
 
-INSERT INTO `tb_clientes` (`id`, `cpf_cnpj`, `nome`, `endereco`, `numero`, `complemento`, `bairro`, `cidade`, `estado`, `cep`, `email`, `celular`, `operador`, `datatual`) VALUES
-(1, '11111111111', 'Reinert', 'aaaaaaaaaaaaaaaaaa', '21', '', '', 'São Miguel do Oeste', 'SC', '89900-000', 'fabio@hotmail.com', '(11) 111111111', 1, NULL),
-(2, '22222222222', 'Reinert2', 'aaaaaaaaaaa', '', '', '', '', '', '', 'fabio2@hotmail.com', '(11) 222222222', 1, NULL),
-(3, '33333333333', 'Reinert3', '', '', '', '', '', '', '', 'fabio3@hotmail.com', '(11) 333333333', 1, NULL),
-(4, '44444444444', 'Reinert4', '', '', '', '', '', '', '', 'fabio4@hotmail.com', '(11) 444444444', 1, NULL),
-(5, '55555555555', 'Reinert5', '', '', '', '', '', '', '', 'fabio5@hotmail.com', '(11) 555555555', 1, NULL),
-(6, '66666666666', 'Reinert6', '', '', '', '', '', '', '', 'fabio6@hotmail.com', '(11) 666666666', 1, NULL),
-(7, '77777777777', 'Reinert7', '', '', '', '', '', '', '', 'fabio7@hotmail.com', '(11) 777777777', 1, NULL),
-(8, '88888888888', 'Reinert8', '', '', '', '', '', '', '', 'fabio8@hotmail.com', '(11) 888888888', 1, NULL),
-(9, '99999999999', 'Reinert9', '', '', '', '', '', '', '', 'fabio9@hotmail.com', '(11) 999999999', 1, NULL);
+INSERT INTO `tb_clientes` (`id`, `cpf_cnpj`, `nome`, `endereco`, `numero`, `complemento`, `bairro`, `cidade`, `estado`, `cep`, `email`, `celular`, `ativo`, `operador`, `datatual`) VALUES
+(1, '11111111111', 'Reinert221111', 'aaaaaaaaaaaaacnmddmmd', '21', 'casa 2222', '', 'São Miguel do Oeste', 'SC', '', 'fabio@hotmail.com', '1111111133', b'1', 1, NULL),
+(3, '33333333333', 'Reinert3', '', '', '', '', '', '', '', 'fabio3@hotmail.com', '(11) 333333333', b'1', 1, NULL),
+(4, '44444444444', 'Reinert4', '', '', '', '', '', '', '', 'fabio4@hotmail.com', '(11) 444444444', b'1', 1, NULL),
+(5, '55555555555', 'Reinert5', '', '', '', '', '', '', '', 'fabio5@hotmail.com', '(11) 555555555', b'1', 1, NULL),
+(6, '66666666666', 'Reinert6', '', '', '', '', '', '', '', 'fabio6@hotmail.com', '(11) 666666666', b'1', 1, NULL),
+(7, '77777777777', 'Reinert7', '', '', '', '', '', '', '', 'fabio7@hotmail.com', '(11) 777777777', b'1', 1, NULL),
+(8, '38934691000173', 'Reinert8', '', '', '', '', '', '', '', 'fabio8@hotmail.com', '11888888888', b'1', 1, NULL),
+(11, '12345678901', 'Teste', 'kjkjkjk', '', '', '', '', '', '', 'fr2626262@hotmail.com', '11945051808', b'1', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -269,6 +294,8 @@ CREATE TABLE `tb_fornecedores` (
   `cpf_cnpj` varchar(16) NOT NULL,
   `nome` varchar(100) NOT NULL,
   `endereco` varchar(100) DEFAULT NULL,
+  `numero` varchar(10) NOT NULL,
+  `complemento` varchar(20) NOT NULL,
   `bairro` varchar(50) DEFAULT NULL,
   `cidade` varchar(50) DEFAULT NULL,
   `estado` varchar(2) DEFAULT NULL,
@@ -284,8 +311,9 @@ CREATE TABLE `tb_fornecedores` (
 -- Despejando dados para a tabela `tb_fornecedores`
 --
 
-INSERT INTO `tb_fornecedores` (`id`, `cpf_cnpj`, `nome`, `endereco`, `bairro`, `cidade`, `estado`, `cep`, `email`, `telefone`, `celular`, `operador`, `datatual`) VALUES
-(2, '57034192804', 'teste q', 'rua', NULL, NULL, NULL, NULL, 'fr@gmail.com', NULL, '11495555', NULL, NULL);
+INSERT INTO `tb_fornecedores` (`id`, `cpf_cnpj`, `nome`, `endereco`, `numero`, `complemento`, `bairro`, `cidade`, `estado`, `cep`, `email`, `telefone`, `celular`, `operador`, `datatual`) VALUES
+(2, '57034192804', 'teste que sobe e desce e desaparece na r', 'rua central da cidade de são miguel do oeste', '', '', '', 'São Miguel do Oeste', 'SC', '', 'fr@gmail.com', '', '11495555', NULL, NULL),
+(4, '38934691000173', 'Info Sistemas e Info Sistemas e Ci ltda.', 'Rua dos aflitos, 111aa', '', '', '', '', '', '', 'info@gmail.com', '', '11997770400', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -294,11 +322,10 @@ INSERT INTO `tb_fornecedores` (`id`, `cpf_cnpj`, `nome`, `endereco`, `bairro`, `
 --
 
 CREATE TABLE `tb_grupos` (
-  `CODGRUPO` int(11) NOT NULL,
-  `DESCRICAO` varchar(34) DEFAULT NULL,
+  `id` int(11) NOT NULL,
+  `DESCRICAO` varchar(100) DEFAULT NULL,
   `INDLUCRO1` double DEFAULT NULL,
   `INDLUCRO2` double DEFAULT NULL,
-  `ICMS` double DEFAULT NULL,
   `Operador` varchar(10) DEFAULT NULL,
   `Datatual` datetime DEFAULT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
@@ -307,11 +334,15 @@ CREATE TABLE `tb_grupos` (
 -- Despejando dados para a tabela `tb_grupos`
 --
 
-INSERT INTO `tb_grupos` (`CODGRUPO`, `DESCRICAO`, `INDLUCRO1`, `INDLUCRO2`, `ICMS`, `Operador`, `Datatual`) VALUES
-(1, 'MEMORIAS', NULL, NULL, NULL, 'Master', '2006-09-10 00:00:00'),
-(2, 'PLACA MAE', NULL, NULL, NULL, 'Master', '2006-09-10 00:00:00'),
-(3, 'HD', NULL, NULL, NULL, 'Master', '2006-09-10 00:00:00'),
-(4, 'PLACA DE VIDEO', NULL, NULL, NULL, 'Master', '2006-09-10 00:00:00');
+INSERT INTO `tb_grupos` (`id`, `DESCRICAO`, `INDLUCRO1`, `INDLUCRO2`, `Operador`, `Datatual`) VALUES
+(1, 'MEMORIAS', 50.4, 60.2, 'Master', '2006-09-10 00:00:00'),
+(2, 'PLACA MAE', 10, 2, 'Master', '2006-09-10 00:00:00'),
+(3, 'HD de serviço e serviço', 15, 10, 'Master', '2006-09-10 00:00:00'),
+(4, 'PLACA DE VIDEO', 5, 5, 'Master', '2006-09-10 00:00:00'),
+(5, 'Descrição de grupo de testes', 5, 8, NULL, NULL),
+(6, 'Mais um pra testar', 5, 4, NULL, NULL),
+(7, 'Agora vai pra testar se deu certo a alteração', 5, 5, NULL, NULL),
+(8, 'Mais um teste de inclusão', 10, 20, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -376,14 +407,14 @@ CREATE TABLE `tb_itemrecebimento` (
 --
 
 CREATE TABLE `tb_itemvenda` (
-  `nsu` varchar(9) DEFAULT NULL,
-  `codprod` varchar(6) DEFAULT NULL,
-  `QTDEp` double DEFAULT NULL,
+  `id` int(11) NOT NULL,
+  `id_venda` int(11) NOT NULL,
+  `codprod` int(11) NOT NULL,
+  `QTDEp` int(11) DEFAULT 0,
   `QtdeA` int(11) DEFAULT 0,
-  `Precocusto` int(11) DEFAULT 0,
-  `PRECOUNIT` double DEFAULT NULL,
-  `PREPROMO` double DEFAULT NULL,
-  `VALORTOT` double DEFAULT NULL,
+  `PRECOUNIT` decimal(10,2) DEFAULT 0.00,
+  `PREPROMO` decimal(12,2) DEFAULT 0.00,
+  `VALORTOT` decimal(10,2) DEFAULT 0.00,
   `Operador` varchar(10) DEFAULT NULL,
   `Datatual` datetime DEFAULT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
@@ -392,96 +423,96 @@ CREATE TABLE `tb_itemvenda` (
 -- Despejando dados para a tabela `tb_itemvenda`
 --
 
-INSERT INTO `tb_itemvenda` (`nsu`, `codprod`, `QTDEp`, `QtdeA`, `Precocusto`, `PRECOUNIT`, `PREPROMO`, `VALORTOT`, `Operador`, `Datatual`) VALUES
-('000000001', '000001', 1, NULL, NULL, 20, NULL, NULL, 'Master', '2004-04-27 00:00:00'),
-('000000002', '000002', 1, NULL, NULL, 20, NULL, NULL, 'Master', '2004-04-27 00:00:00'),
-('000000003', '000003', 1, NULL, NULL, 12, NULL, NULL, 'Master', '2004-04-27 00:00:00'),
-('000000004', '000001', 1, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-04-30 00:00:00'),
-('000000005', '000001', 1, 1, NULL, 21.11, NULL, NULL, 'Master', '2004-04-30 00:00:00'),
-('000000006', '000001', 1, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-04-30 00:00:00'),
-('000000007', '000001', 1, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-04-30 00:00:00'),
-('000000008', '000001', 1, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-04-30 00:00:00'),
-('000000009', '000002', 1, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-04-30 00:00:00'),
-('000000009', '000002', 1, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-04-30 00:00:00'),
-('000000010', '000001', 1, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-04-30 00:00:00'),
-('000000011', '000001', 1, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000012', '000001', 1, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000013', '000001', 1, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000014', '000001', 1, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000015', '000001', 1, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000016', '000001', 1, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000017', '000001', 1, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000018', '000001', 1, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000019', '000001', 1, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000020', '000001', 1, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000021', '000002', 10, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000021', '000002', 10, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000022', '000002', 1, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000022', '000002', 1, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000023', '000002', 100, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000023', '000002', 100, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000024', '000001', 100, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000025', '000001', 100, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000050', '000069', 1, NULL, 0, 3, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-('000000050', '000069', 1, NULL, 0, 3, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-('000000051', '000360', 1, NULL, 0, 1, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-('000000043', '000001', 1, NULL, 0, 1, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-('000000044', '000002', 1, NULL, 0, 1, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-('000000045', '000001', 1, NULL, 0, 1, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-('000000046', '000001', 1, NULL, 0, 1, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-('000000046', '000001', 1, NULL, 0, 1, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-('000000046', '000001', 1, NULL, 0, 1, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-('000000046', '000001', 1, NULL, 0, 1, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-('000000052', '000069', 3, NULL, 0, 1.08, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-('000000052', '000069', 3, NULL, 0, 1.08, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-('000000055', '000002', 1, 1, 3, 50, NULL, 50, 'Master', '2004-08-16 00:00:00'),
-('000000055', '000002', 1, 1, 3, 50, NULL, 50, 'Master', '2004-08-16 00:00:00'),
-('000000058', '000375', 1, 1, 24, 49, NULL, 49, 'Master', '2004-08-16 00:00:00'),
-('000000058', '000375', 1, 1, 24, 49, NULL, 49, 'Master', '2004-08-16 00:00:00'),
-('000000059', '000054', 1, 1, 1, 1.5, NULL, 1.5, 'Master', '2004-08-17 00:00:00'),
-('000000059', '000054', 1, 1, 1, 1.5, NULL, 1.5, 'Master', '2004-08-17 00:00:00'),
-('000000059', '000054', 1, 1, 1, 1.5, NULL, 1.5, 'Master', '2004-08-17 00:00:00'),
-('000000059', '000054', 1, 1, 1, 1.5, NULL, 1.5, 'Master', '2004-08-17 00:00:00'),
-('000000054', '000375', 1, 1, 24, 1, NULL, 1, 'Master', '2004-09-05 00:00:00'),
-('000000057', '000069', 3, 1, 2, 2.12, NULL, 6.36, 'Master', '2004-09-05 00:00:00'),
-('000000056', '000476', 1, 1, 18, 1, NULL, 1, 'Master', '2004-09-05 00:00:00'),
-('000000060', '000113', 1, 1, 1, 2.5, NULL, 2.5, 'Master', '2006-09-11 00:00:00'),
-('000000026', '000001', 100, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000027', '000002', 100, NULL, NULL, 17.5, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000028', '000002', 1, NULL, NULL, 17.5, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000029', '000001', 1, NULL, NULL, 17.5, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000029', '000001', 1, NULL, NULL, 17.5, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000030', '000002', 1, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000031', '000001', 1, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000032', '000001', 1, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000033', '000002', 1, NULL, NULL, 17.5, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000034', '000001', 1, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000035', '000002', 1, NULL, NULL, 17.5, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000036', '000001', 1, NULL, NULL, 17.5, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000037', '000001', 1, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000038', '000001', 1, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000047', '000001', 1, NULL, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
-('000000040', '000001', 1, NULL, 0, 1, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-('000000039', '000001', 1, NULL, 0, 1, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-('000000066', '000360', 1, 1, 1, 3, NULL, 3, 'Master', '2004-08-18 00:00:00'),
-('000000066', '000360', 1, 1, 1, 3, NULL, 3, 'Master', '2004-08-18 00:00:00'),
-('000000067', '000002', 1, 1, 3, 4.5, NULL, 4.5, 'Master', '2004-08-18 00:00:00'),
-('000000067', '000002', 1, 1, 3, 4.5, NULL, 4.5, 'Master', '2004-08-18 00:00:00'),
-('000000068', '000360', 1, 1, 1, 3, NULL, 3, 'Master', '2004-08-18 00:00:00'),
-('000000068', '000360', 1, 1, 1, 3, NULL, 3, 'Master', '2004-08-18 00:00:00'),
-('000000054', '000375', 1, 1, 24, 1, NULL, 1, 'Master', '2004-09-05 00:00:00'),
-('000000057', '000069', 3, 1, 2, 2.12, NULL, 6.36, 'Master', '2004-09-05 00:00:00'),
-('000000056', '000476', 1, 1, 18, 1, NULL, 1, 'Master', '2004-09-05 00:00:00'),
-('000000069', '000004', 1, 1, 16, 28, NULL, 28, 'Master', '2004-09-05 00:00:00'),
-('000000069', '000007', 1, 1, 16, 28, NULL, 28, 'Master', '2004-09-05 00:00:00'),
-('000000070', '000123', 1, 1, 1, 3, NULL, 3, 'Master', '2004-09-05 00:00:00'),
-('000000070', '000124', 1, 1, 1, 3, NULL, 3, 'Master', '2004-09-05 00:00:00'),
-('000000000', '000001', 100, 100, 18, 27.22, NULL, 2722, 'Master', '2004-09-05 00:00:00'),
-('000000071', '000050', 50, 50, 162, 280, NULL, 14000, 'Master', '2004-09-05 00:00:00'),
-('000000060', '000113', 1, 1, 1, 2.5, NULL, 2.5, 'Master', '2006-09-11 00:00:00'),
-('000000072', '000006', 1, 3, 4, 7, NULL, 7, 'Master', '2008-01-21 00:00:00'),
-('000000074', '000004', 1, 1, 10, 18, NULL, 18, 'Master', '2008-01-21 00:00:00'),
-('000000075', '000001', 2, 2, 2, 5, NULL, 10, 'Master', '2008-01-21 00:00:00');
+INSERT INTO `tb_itemvenda` (`id`, `id_venda`, `codprod`, `QTDEp`, `QtdeA`, `PRECOUNIT`, `PREPROMO`, `VALORTOT`, `Operador`, `Datatual`) VALUES
+(1, 0, 1, 1, NULL, 20.00, NULL, NULL, 'Master', '2004-04-27 00:00:00'),
+(2, 0, 2, 1, NULL, 20.00, NULL, NULL, 'Master', '2004-04-27 00:00:00'),
+(3, 0, 3, 1, NULL, 12.00, NULL, NULL, 'Master', '2004-04-27 00:00:00'),
+(4, 0, 1, 1, NULL, 21.11, NULL, NULL, 'Master', '2004-04-30 00:00:00'),
+(5, 0, 1, 1, 1, 21.11, NULL, NULL, 'Master', '2004-04-30 00:00:00'),
+(6, 0, 1, 1, NULL, 21.11, NULL, NULL, 'Master', '2004-04-30 00:00:00'),
+(7, 0, 1, 1, NULL, 21.11, NULL, NULL, 'Master', '2004-04-30 00:00:00'),
+(8, 0, 1, 1, NULL, 21.11, NULL, NULL, 'Master', '2004-04-30 00:00:00'),
+(9, 0, 2, 1, NULL, 21.11, NULL, NULL, 'Master', '2004-04-30 00:00:00'),
+(9, 0, 2, 1, NULL, 21.11, NULL, NULL, 'Master', '2004-04-30 00:00:00'),
+(10, 0, 1, 1, NULL, 21.11, NULL, NULL, 'Master', '2004-04-30 00:00:00'),
+(11, 0, 1, 1, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(12, 0, 1, 1, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(13, 0, 1, 1, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(14, 0, 1, 1, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(15, 0, 1, 1, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(16, 0, 1, 1, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(17, 0, 1, 1, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(18, 0, 1, 1, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(19, 0, 1, 1, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(20, 0, 1, 1, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(21, 0, 2, 10, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(21, 0, 2, 10, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(22, 0, 2, 1, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(22, 0, 2, 1, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(23, 0, 2, 100, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(23, 0, 2, 100, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(24, 0, 1, 100, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(25, 0, 1, 100, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(50, 0, 69, 1, NULL, 3.00, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(50, 0, 69, 1, NULL, 3.00, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(51, 0, 360, 1, NULL, 1.00, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(43, 0, 1, 1, NULL, 1.00, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(44, 0, 2, 1, NULL, 1.00, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(45, 0, 1, 1, NULL, 1.00, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(46, 0, 1, 1, NULL, 1.00, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(46, 0, 1, 1, NULL, 1.00, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(46, 0, 1, 1, NULL, 1.00, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(46, 0, 1, 1, NULL, 1.00, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(52, 0, 69, 3, NULL, 1.08, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(52, 0, 69, 3, NULL, 1.08, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(55, 0, 2, 1, 1, 50.00, NULL, 50.00, 'Master', '2004-08-16 00:00:00'),
+(55, 0, 2, 1, 1, 50.00, NULL, 50.00, 'Master', '2004-08-16 00:00:00'),
+(58, 0, 375, 1, 1, 49.00, NULL, 49.00, 'Master', '2004-08-16 00:00:00'),
+(58, 0, 375, 1, 1, 49.00, NULL, 49.00, 'Master', '2004-08-16 00:00:00'),
+(59, 0, 54, 1, 1, 1.50, NULL, 1.50, 'Master', '2004-08-17 00:00:00'),
+(59, 0, 54, 1, 1, 1.50, NULL, 1.50, 'Master', '2004-08-17 00:00:00'),
+(59, 0, 54, 1, 1, 1.50, NULL, 1.50, 'Master', '2004-08-17 00:00:00'),
+(59, 0, 54, 1, 1, 1.50, NULL, 1.50, 'Master', '2004-08-17 00:00:00'),
+(54, 0, 375, 1, 1, 1.00, NULL, 1.00, 'Master', '2004-09-05 00:00:00'),
+(57, 0, 69, 3, 1, 2.12, NULL, 6.36, 'Master', '2004-09-05 00:00:00'),
+(56, 0, 476, 1, 1, 1.00, NULL, 1.00, 'Master', '2004-09-05 00:00:00'),
+(60, 0, 113, 1, 1, 2.50, NULL, 2.50, 'Master', '2006-09-11 00:00:00'),
+(26, 0, 1, 100, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(27, 0, 2, 100, NULL, 17.50, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(28, 0, 2, 1, NULL, 17.50, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(29, 0, 1, 1, NULL, 17.50, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(29, 0, 1, 1, NULL, 17.50, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(30, 0, 2, 1, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(31, 0, 1, 1, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(32, 0, 1, 1, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(33, 0, 2, 1, NULL, 17.50, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(34, 0, 1, 1, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(35, 0, 2, 1, NULL, 17.50, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(36, 0, 1, 1, NULL, 17.50, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(37, 0, 1, 1, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(38, 0, 1, 1, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(47, 0, 1, 1, NULL, 21.11, NULL, NULL, 'Master', '2004-05-01 00:00:00'),
+(40, 0, 1, 1, NULL, 1.00, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(39, 0, 1, 1, NULL, 1.00, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(66, 0, 360, 1, 1, 3.00, NULL, 3.00, 'Master', '2004-08-18 00:00:00'),
+(66, 0, 360, 1, 1, 3.00, NULL, 3.00, 'Master', '2004-08-18 00:00:00'),
+(67, 0, 2, 1, 1, 4.50, NULL, 4.50, 'Master', '2004-08-18 00:00:00'),
+(67, 0, 2, 1, 1, 4.50, NULL, 4.50, 'Master', '2004-08-18 00:00:00'),
+(68, 0, 360, 1, 1, 3.00, NULL, 3.00, 'Master', '2004-08-18 00:00:00'),
+(68, 0, 360, 1, 1, 3.00, NULL, 3.00, 'Master', '2004-08-18 00:00:00'),
+(54, 0, 375, 1, 1, 1.00, NULL, 1.00, 'Master', '2004-09-05 00:00:00'),
+(57, 0, 69, 3, 1, 2.12, NULL, 6.36, 'Master', '2004-09-05 00:00:00'),
+(56, 0, 476, 1, 1, 1.00, NULL, 1.00, 'Master', '2004-09-05 00:00:00'),
+(69, 0, 4, 1, 1, 28.00, NULL, 28.00, 'Master', '2004-09-05 00:00:00'),
+(69, 0, 7, 1, 1, 28.00, NULL, 28.00, 'Master', '2004-09-05 00:00:00'),
+(70, 0, 123, 1, 1, 3.00, NULL, 3.00, 'Master', '2004-09-05 00:00:00'),
+(70, 0, 124, 1, 1, 3.00, NULL, 3.00, 'Master', '2004-09-05 00:00:00'),
+(0, 0, 1, 100, 100, 27.22, NULL, 2722.00, 'Master', '2004-09-05 00:00:00'),
+(71, 0, 50, 50, 50, 280.00, NULL, 14000.00, 'Master', '2004-09-05 00:00:00'),
+(60, 0, 113, 1, 1, 2.50, NULL, 2.50, 'Master', '2006-09-11 00:00:00'),
+(72, 0, 6, 1, 3, 7.00, NULL, 7.00, 'Master', '2008-01-21 00:00:00'),
+(74, 0, 4, 1, 1, 18.00, NULL, 18.00, 'Master', '2008-01-21 00:00:00'),
+(75, 0, 1, 2, 2, 5.00, NULL, 10.00, 'Master', '2008-01-21 00:00:00');
 
 -- --------------------------------------------------------
 
@@ -683,10 +714,9 @@ INSERT INTO `tb_operador` (`codoperador`, `NOME`, `SENHA`, `NIVEL`, `Salario`, `
 --
 
 CREATE TABLE `tb_produtos` (
-  `codprod` varchar(6) DEFAULT NULL,
+  `id` int(11) DEFAULT NULL,
   `codbar` varchar(13) DEFAULT NULL,
   `codgrupo` int(11) DEFAULT 0,
-  `PRD_SUB` varchar(4) DEFAULT NULL,
   `descricao` varchar(40) DEFAULT NULL,
   `descresu` varchar(16) DEFAULT NULL,
   `estinicial` int(11) DEFAULT 0,
@@ -711,11 +741,9 @@ CREATE TABLE `tb_produtos` (
   `PRD_DCA` double DEFAULT NULL,
   `PRD_VLA` double DEFAULT NULL,
   `PRD_DCM` double DEFAULT NULL,
-  `PRD_ETQ` varchar(1) DEFAULT NULL,
   `PRD_ICM` double DEFAULT NULL,
   `PRD_DCP` double DEFAULT NULL,
   `Precocusto` double DEFAULT NULL,
-  `PRD_KIT` tinyint(1) DEFAULT NULL,
   `PRD_TPP` varchar(1) DEFAULT NULL,
   `operador` varchar(10) DEFAULT NULL,
   `datatual` datetime DEFAULT NULL,
@@ -727,18 +755,18 @@ CREATE TABLE `tb_produtos` (
 -- Despejando dados para a tabela `tb_produtos`
 --
 
-INSERT INTO `tb_produtos` (`codprod`, `codbar`, `codgrupo`, `PRD_SUB`, `descricao`, `descresu`, `estinicial`, `estatual`, `minimo`, `unidade`, `codfor`, `indlucro`, `prevenda1`, `prevenda2`, `prevenda3`, `prevenda4`, `prevenda5`, `dtultvenda`, `dtcadastro`, `Ativo`, `PRD_CFO`, `PRD_IPI`, `PRD_SIT`, `PRD_CLF`, `PRD_QTU`, `PRD_DCA`, `PRD_VLA`, `PRD_DCM`, `PRD_ETQ`, `PRD_ICM`, `PRD_DCP`, `Precocusto`, `PRD_KIT`, `PRD_TPP`, `operador`, `datatual`, `dtultcomp`, `codigo_m`) VALUES
-('000001', ' ', 1, NULL, 'PENTE DE MEMORIA 256 MB', 'ALICATE', NULL, -2, 0, 'PC', 14, 163, 5, 5, 5, 5, 5, '2004-08-16 00:00:00', '2002-04-24 00:00:00', 0, NULL, 0, NULL, NULL, 0, 0, 0, 0, NULL, 18, 0, 1.9, 0, 'A', 'Master', '2008-01-21 00:00:00', NULL, 1),
-('000002', ' ', 4, NULL, 'PLACA DE VIDEO DE 486 ', 'ARAME GALV. 10', NULL, 100, 500, 'KG', 2, 41, 4.23, 4, 4, 4, 4, '2004-08-18 00:00:00', '2002-04-26 00:00:00', 0, NULL, 0, NULL, NULL, 0, 0, 0, 0, NULL, 18, 0, 3.18, 0, 'A', 'Master', '2008-01-21 00:00:00', NULL, 1),
-('000003', ' ', 4, NULL, 'PLACA MSI 256 MB', 'ARAME GALV.18', NULL, 0, 0, 'KG', 2, 55, 6.2, 6, 6, 6, 6, '2004-02-27 00:00:00', '2002-04-26 00:00:00', 0, NULL, 0, NULL, NULL, 0, 0, 0, 0, NULL, 18, 0, 4.76, 0, 'A', 'Master', '2008-01-21 00:00:00', NULL, 1),
-('000014', NULL, 1, NULL, 'CHAVE DE FENDA PEQUENA', 'CH FENDA PEQUENA', NULL, 100, NULL, 'UN', 14, 55, 0, 0, 0, 0, 0, '2008-01-21 00:00:00', '2002-04-26 00:00:00', 1, NULL, 0, NULL, NULL, 0, 0, 0, 0, NULL, 18, 0, 5, 0, 'A', NULL, NULL, NULL, 1),
-('000015', ' ', 1, NULL, 'CHAVE DE FENDA GRANDE', 'CH FENDA GRANDE', NULL, 0, 0, 'UN', 14, 100, 3, 3, 3, 3, 3, '2002-10-16 00:00:00', '2002-04-26 00:00:00', 0, NULL, 0, NULL, NULL, 0, 0, 0, 0, NULL, 18, 0, 1.49, 0, 'A', 'Master', '2008-01-21 00:00:00', NULL, 1),
-('000016', ' ', 1, NULL, 'CHAVE PHILIPS', 'CHAVE PHILIPS', NULL, 0, 0, 'UN', 14, 0, 1.5, 2, 2, 2, 2, '2002-10-16 00:00:00', '2002-04-26 00:00:00', 0, NULL, 0, NULL, NULL, 0, 0, 0, 0, NULL, 18, 0, 0.69, 0, 'A', 'Master', '2008-01-21 00:00:00', NULL, 1),
-('000193', NULL, 5, NULL, 'FRETE', 'FRETE', NULL, 0, NULL, 'UN', 0, 0, 0, 0, 0, 0, 0, NULL, '2002-05-27 00:00:00', 1, NULL, 0, NULL, NULL, 0, 0, 0, 0, NULL, 0, 0, 0, 0, 'A', NULL, NULL, NULL, 1),
-('000463', NULL, 6, NULL, 'MASCARA RESP DESC KSN S/VALV', 'MASCARA RESP DES', NULL, 0, NULL, 'UN', 187, 138, 3, 3, 3, 3, 3, '2004-03-25 00:00:00', '2003-09-01 00:00:00', 1, NULL, 0, NULL, NULL, 0, 0, 0, 0, NULL, 0, 0, 1.19, 0, 'A', NULL, NULL, NULL, 1),
-('000464', NULL, 6, NULL, 'PROTETOR AURICULAR PVC USE PLUG', 'PROTETOR USEPLUG', NULL, 0, NULL, 'UN', 187, 37, 1.5, 2, 2, 2, 2, '2003-09-01 00:00:00', '2003-09-01 00:00:00', 1, NULL, 0, NULL, NULL, 0, 0, 0, 0, NULL, 0, NULL, 0.56, 0, 'A', NULL, NULL, NULL, 1),
-('000465', NULL, 6, NULL, 'PROTETOR AURICULAR C/HASTE PLAST.PLUS', 'PROTETOR C/HASTE', NULL, 0, NULL, 'UN', 187, 134, 14, 14, 14, 14, 14, '2003-09-01 00:00:00', '2003-09-01 00:00:00', 1, NULL, 0, NULL, NULL, 0, 0, 0, 0, NULL, 0, NULL, 6.89, 0, 'A', NULL, NULL, NULL, 1),
-('000469', NULL, 6, NULL, 'BOTINA ELATICO VQ', 'BOTINA ELAST.VQ', NULL, 0, NULL, 'UN', 190, 59, 35, 35, 35, 35, 35, '2004-03-25 00:00:00', '2003-09-30 00:00:00', 1, NULL, 0, NULL, NULL, 0, 0, 0, 0, NULL, 0, 0, 23.2, 0, 'A', NULL, NULL, NULL, 1);
+INSERT INTO `tb_produtos` (`id`, `codbar`, `codgrupo`, `descricao`, `descresu`, `estinicial`, `estatual`, `minimo`, `unidade`, `codfor`, `indlucro`, `prevenda1`, `prevenda2`, `prevenda3`, `prevenda4`, `prevenda5`, `dtultvenda`, `dtcadastro`, `Ativo`, `PRD_CFO`, `PRD_IPI`, `PRD_SIT`, `PRD_CLF`, `PRD_QTU`, `PRD_DCA`, `PRD_VLA`, `PRD_DCM`, `PRD_ICM`, `PRD_DCP`, `Precocusto`, `PRD_TPP`, `operador`, `datatual`, `dtultcomp`, `codigo_m`) VALUES
+(1, ' ', 1, 'PENTE DE MEMORIA 256 MB', 'ALICATE', NULL, -2, 0, 'PC', 14, 163, 5, 5, 5, 5, 5, '2004-08-16 00:00:00', '2002-04-24 00:00:00', 0, NULL, 0, NULL, NULL, 0, 0, 0, 0, 18, 0, 1.9, 'A', 'Master', '2008-01-21 00:00:00', NULL, 1),
+(2, ' ', 4, 'PLACA DE VIDEO DE 486 ', 'ARAME GALV. 10', NULL, 100, 500, 'KG', 2, 41, 4.23, 4, 4, 4, 4, '2004-08-18 00:00:00', '2002-04-26 00:00:00', 0, NULL, 0, NULL, NULL, 0, 0, 0, 0, 18, 0, 3.18, 'A', 'Master', '2008-01-21 00:00:00', NULL, 1),
+(3, ' ', 4, 'PLACA MSI 256 MB', 'ARAME GALV.18', NULL, 0, 0, 'KG', 2, 55, 6.2, 6, 6, 6, 6, '2004-02-27 00:00:00', '2002-04-26 00:00:00', 0, NULL, 0, NULL, NULL, 0, 0, 0, 0, 18, 0, 4.76, 'A', 'Master', '2008-01-21 00:00:00', NULL, 1),
+(14, NULL, 1, 'CHAVE DE FENDA PEQUENA', 'CH FENDA PEQUENA', NULL, 100, NULL, 'UN', 14, 55, 0, 0, 0, 0, 0, '2008-01-21 00:00:00', '2002-04-26 00:00:00', 1, NULL, 0, NULL, NULL, 0, 0, 0, 0, 18, 0, 5, 'A', NULL, NULL, NULL, 1),
+(15, ' ', 1, 'CHAVE DE FENDA GRANDE', 'CH FENDA GRANDE', NULL, 0, 0, 'UN', 14, 100, 3, 3, 3, 3, 3, '2002-10-16 00:00:00', '2002-04-26 00:00:00', 0, NULL, 0, NULL, NULL, 0, 0, 0, 0, 18, 0, 1.49, 'A', 'Master', '2008-01-21 00:00:00', NULL, 1),
+(16, ' ', 1, 'CHAVE PHILIPS', 'CHAVE PHILIPS', NULL, 0, 0, 'UN', 14, 0, 1.5, 2, 2, 2, 2, '2002-10-16 00:00:00', '2002-04-26 00:00:00', 0, NULL, 0, NULL, NULL, 0, 0, 0, 0, 18, 0, 0.69, 'A', 'Master', '2008-01-21 00:00:00', NULL, 1),
+(193, NULL, 5, 'FRETE', 'FRETE', NULL, 0, NULL, 'UN', 0, 0, 0, 0, 0, 0, 0, NULL, '2002-05-27 00:00:00', 1, NULL, 0, NULL, NULL, 0, 0, 0, 0, 0, 0, 0, 'A', NULL, NULL, NULL, 1),
+(463, NULL, 6, 'MASCARA RESP DESC KSN S/VALV', 'MASCARA RESP DES', NULL, 0, NULL, 'UN', 187, 138, 3, 3, 3, 3, 3, '2004-03-25 00:00:00', '2003-09-01 00:00:00', 1, NULL, 0, NULL, NULL, 0, 0, 0, 0, 0, 0, 1.19, 'A', NULL, NULL, NULL, 1),
+(464, NULL, 6, 'PROTETOR AURICULAR PVC USE PLUG', 'PROTETOR USEPLUG', NULL, 0, NULL, 'UN', 187, 37, 1.5, 2, 2, 2, 2, '2003-09-01 00:00:00', '2003-09-01 00:00:00', 1, NULL, 0, NULL, NULL, 0, 0, 0, 0, 0, NULL, 0.56, 'A', NULL, NULL, NULL, 1),
+(465, NULL, 6, 'PROTETOR AURICULAR C/HASTE PLAST.PLUS', 'PROTETOR C/HASTE', NULL, 0, NULL, 'UN', 187, 134, 14, 14, 14, 14, 14, '2003-09-01 00:00:00', '2003-09-01 00:00:00', 1, NULL, 0, NULL, NULL, 0, 0, 0, 0, 0, NULL, 6.89, 'A', NULL, NULL, NULL, 1),
+(469, NULL, 2, 'BOTINA ELATICO VQ', 'BOTINA ELAST.VQ', NULL, 0, NULL, 'UN', 4, 59, 35, 35, 35, 35, 35, '2004-03-25 00:00:00', '2003-09-30 00:00:00', 1, NULL, 0, NULL, NULL, 0, 0, 0, 0, 0, 0, 23.2, 'A', NULL, NULL, NULL, 1);
 
 -- --------------------------------------------------------
 
@@ -878,7 +906,7 @@ CREATE TABLE `tb_usuarios` (
 --
 
 CREATE TABLE `tb_vendas` (
-  `nsu` int(9) NOT NULL,
+  `id` int(9) NOT NULL,
   `TIPOVENDA` int(11) DEFAULT 0,
   `CODCLI` int(11) DEFAULT 0,
   `DTA_VENDA` datetime DEFAULT NULL,
@@ -886,7 +914,9 @@ CREATE TABLE `tb_vendas` (
   `loja` varchar(3) DEFAULT NULL,
   `CODEMPRE` varchar(3) DEFAULT NULL,
   `CONVENIADO` varchar(12) DEFAULT NULL,
-  `DESCONTO` double DEFAULT NULL,
+  `valortotal` decimal(10,2) NOT NULL,
+  `desconto` decimal(10,2) DEFAULT NULL,
+  `valorpago` decimal(10,2) NOT NULL,
   `NFISCAL` varchar(8) DEFAULT NULL,
   `ITEM` varchar(3) DEFAULT NULL,
   `DATAFECHAD` datetime DEFAULT NULL,
@@ -898,73 +928,79 @@ CREATE TABLE `tb_vendas` (
 -- Despejando dados para a tabela `tb_vendas`
 --
 
-INSERT INTO `tb_vendas` (`nsu`, `TIPOVENDA`, `CODCLI`, `DTA_VENDA`, `CODVEND`, `loja`, `CODEMPRE`, `CONVENIADO`, `DESCONTO`, `NFISCAL`, `ITEM`, `DATAFECHAD`, `Operador`, `Datatual`) VALUES
-(1, 3, 1, '2004-04-27 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(2, 3, 1, '2004-04-27 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(3, 3, 1, '2004-04-27 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(4, 3, 1, '2004-04-30 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(5, 3, 1, '2004-04-30 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(6, 3, 1, '2004-04-30 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(7, 3, 1, '2004-04-30 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(8, 3, 1, '2004-04-30 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(9, 3, 1, '2004-04-30 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(10, 3, 1, '2004-04-30 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(11, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(12, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(13, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(14, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(15, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(16, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(17, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(18, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(19, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(20, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(21, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(22, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(23, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(24, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(25, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(26, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(27, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(28, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(29, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(30, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(31, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(32, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(33, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(34, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(35, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(36, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(37, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(38, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(39, 3, 1, '2004-08-16 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(40, 3, 1, '2004-08-16 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(43, 3, 1, '2004-08-16 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(44, 3, 1, '2004-08-16 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(45, 3, 1, '2004-08-16 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(46, 3, 1, '2004-08-16 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(47, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(52, 3, 184, '2004-08-16 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(54, 1, 1, '2004-09-05 21:15:16', 33, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-09-05 21:15:16'),
-(55, 3, 2, '2004-08-16 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(56, 1, 1, '2004-09-05 21:22:30', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-09-05 21:22:30'),
-(57, 1, 1, '2004-09-05 21:16:58', 33, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-09-05 21:16:58'),
-(58, 3, 171, '2004-08-16 00:00:00', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
-(59, 3, 184, '2004-08-18 22:34:36', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-17 00:00:00'),
-(60, 1, 1, '2006-09-11 00:29:39', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2006-09-11 00:29:39'),
-(66, 1, 1, '2004-08-18 23:03:12', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-18 23:03:12'),
-(67, 1, 1, '2004-08-18 23:08:37', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-18 23:08:37'),
-(68, 1, 1, '2004-08-18 23:10:39', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-08-18 23:10:39'),
-(69, 0, 1, '2004-09-05 00:00:00', 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(70, 3, 2, '2004-09-05 21:34:17', 34, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Master', '2004-09-05 21:34:17'),
-(71, 0, 184, '2004-09-05 00:00:00', 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(72, 0, 394, '2008-01-21 00:00:00', 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(74, 0, 1, '2008-01-21 00:00:00', 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(75, 0, 1, '2008-01-21 00:00:00', 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `tb_vendas` (`id`, `TIPOVENDA`, `CODCLI`, `DTA_VENDA`, `CODVEND`, `loja`, `CODEMPRE`, `CONVENIADO`, `valortotal`, `desconto`, `valorpago`, `NFISCAL`, `ITEM`, `DATAFECHAD`, `Operador`, `Datatual`) VALUES
+(1, 3, 1, '2004-04-27 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(2, 3, 1, '2004-04-27 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(3, 3, 1, '2004-04-27 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(4, 3, 1, '2004-04-30 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(5, 3, 1, '2004-04-30 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(6, 3, 1, '2004-04-30 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(7, 3, 1, '2004-04-30 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(8, 3, 1, '2004-04-30 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(9, 3, 1, '2004-04-30 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(10, 3, 1, '2004-04-30 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(11, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(12, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(13, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(14, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(15, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(16, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(17, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(18, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(19, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(20, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(21, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(22, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(23, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(24, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(25, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(26, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(27, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(28, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(29, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(30, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(31, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(32, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(33, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(34, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(35, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(36, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(37, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(38, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(39, 3, 1, '2004-08-16 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(40, 3, 1, '2004-08-16 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(43, 3, 1, '2004-08-16 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(44, 3, 1, '2004-08-16 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(45, 3, 1, '2004-08-16 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(46, 3, 1, '2004-08-16 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(47, 3, 1, '2004-05-01 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(52, 3, 184, '2004-08-16 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(54, 1, 1, '2004-09-05 21:15:16', 33, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-09-05 21:15:16'),
+(55, 3, 2, '2004-08-16 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(56, 1, 1, '2004-09-05 21:22:30', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-09-05 21:22:30'),
+(57, 1, 1, '2004-09-05 21:16:58', 33, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-09-05 21:16:58'),
+(58, 3, 171, '2004-08-16 00:00:00', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-16 00:00:00'),
+(59, 3, 184, '2004-08-18 22:34:36', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-17 00:00:00'),
+(60, 1, 1, '2006-09-11 00:29:39', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2006-09-11 00:29:39'),
+(66, 1, 1, '2004-08-18 23:03:12', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-18 23:03:12'),
+(67, 1, 1, '2004-08-18 23:08:37', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-18 23:08:37'),
+(68, 1, 1, '2004-08-18 23:10:39', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-08-18 23:10:39'),
+(69, 0, 1, '2004-09-05 00:00:00', 0, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL),
+(70, 3, 2, '2004-09-05 21:34:17', 34, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, 'Master', '2004-09-05 21:34:17'),
+(71, 0, 184, '2004-09-05 00:00:00', 0, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL),
+(72, 0, 394, '2008-01-21 00:00:00', 0, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL),
+(74, 0, 1, '2008-01-21 00:00:00', 0, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL),
+(75, 0, 1, '2008-01-21 00:00:00', 0, NULL, NULL, NULL, 0.00, NULL, 0.00, NULL, NULL, NULL, NULL, NULL);
 
 --
 -- Índices para tabelas despejadas
 --
+
+--
+-- Índices de tabela `cliente`
+--
+ALTER TABLE `cliente`
+  ADD PRIMARY KEY (`IDCLIENTE`);
 
 --
 -- Índices de tabela `tb_apagar`
@@ -1011,7 +1047,8 @@ ALTER TABLE `tb_fornecedores`
 -- Índices de tabela `tb_grupos`
 --
 ALTER TABLE `tb_grupos`
-  ADD KEY `CODGRUPO` (`CODGRUPO`);
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `CODGRUPO` (`id`);
 
 --
 -- Índices de tabela `tb_itemcompra`
@@ -1031,7 +1068,7 @@ ALTER TABLE `tb_itemrecebimento`
 -- Índices de tabela `tb_itemvenda`
 --
 ALTER TABLE `tb_itemvenda`
-  ADD KEY `nsu` (`nsu`);
+  ADD KEY `nsu` (`id`);
 
 --
 -- Índices de tabela `tb_lojas`
@@ -1055,7 +1092,7 @@ ALTER TABLE `tb_operador`
 -- Índices de tabela `tb_produtos`
 --
 ALTER TABLE `tb_produtos`
-  ADD UNIQUE KEY `codprod` (`codprod`),
+  ADD UNIQUE KEY `codprod` (`id`),
   ADD KEY `descricao` (`descricao`);
 
 --
@@ -1086,12 +1123,18 @@ ALTER TABLE `tb_usuarios`
 -- Índices de tabela `tb_vendas`
 --
 ALTER TABLE `tb_vendas`
-  ADD UNIQUE KEY `nsu` (`nsu`),
+  ADD UNIQUE KEY `nsu` (`id`),
   ADD KEY `CODCLI` (`CODCLI`);
 
 --
 -- AUTO_INCREMENT para tabelas despejadas
 --
+
+--
+-- AUTO_INCREMENT de tabela `cliente`
+--
+ALTER TABLE `cliente`
+  MODIFY `IDCLIENTE` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT de tabela `tb_ccusto`
@@ -1103,7 +1146,7 @@ ALTER TABLE `tb_ccusto`
 -- AUTO_INCREMENT de tabela `tb_clientes`
 --
 ALTER TABLE `tb_clientes`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT de tabela `tb_compras`
@@ -1115,13 +1158,13 @@ ALTER TABLE `tb_compras`
 -- AUTO_INCREMENT de tabela `tb_fornecedores`
 --
 ALTER TABLE `tb_fornecedores`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT de tabela `tb_grupos`
 --
 ALTER TABLE `tb_grupos`
-  MODIFY `CODGRUPO` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT de tabela `tb_lojas`
@@ -1169,7 +1212,7 @@ ALTER TABLE `tb_usuarios`
 -- AUTO_INCREMENT de tabela `tb_vendas`
 --
 ALTER TABLE `tb_vendas`
-  MODIFY `nsu` int(9) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=76;
+  MODIFY `id` int(9) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=76;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
