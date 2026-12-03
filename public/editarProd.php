@@ -85,12 +85,12 @@ endwhile;
                         <?php
                         $querySelect = $link->query("select uni_cod, uni_desc from tb_uni ");
                         while ($registros = $querySelect->fetch_assoc()):
-                            $id = $registros['uni_cod'];
+                            $id_uni = $registros['uni_cod'];
                             $desc = $registros['uni_desc'];
-                            if ($id == $unidade) {
-                                echo '<option selected="seleted" value=' . $id . '>' . $desc . '</option>';
+                            if ($id_uni == $unidade) {
+                                echo '<option selected="seleted" value=' . $id_uni . '>' . $desc . '</option>';
                             } else {
-                                echo '<option value=' . $id . '>' . $desc . '</option>';
+                                echo '<option value=' . $id_uni . '>' . $desc . '</option>';
                             }
                         endwhile;
                         echo '</select>';
@@ -107,12 +107,12 @@ endwhile;
                         <?php
                         $querySelect = $link->query("select id, descricao as grupo from tb_grupos ");
                         while ($registros = $querySelect->fetch_assoc()):
-                            $id = $registros['id'];
+                            $id_grupo = $registros['id'];
                             $grupo = $registros['grupo'];
-                            if ($id == $codgrupo) {
-                                echo '<option selected="seleted" value=' . $id . '>' . $grupo . '</option>';
+                            if ($id_grupo == $codgrupo) {
+                                echo '<option selected="seleted" value=' . $id_grupo . '>' . $grupo . '</option>';
                             } else {
-                                echo '<option value=' . $id . '>' . $grupo . '</option>';
+                                echo '<option value=' . $id_grupo . '>' . $grupo . '</option>';
                             }
                         endwhile;
                         echo '</select>';
@@ -265,24 +265,20 @@ endwhile;
 
             <!-- Outros campos -->
             <div class="row mb-4">
-
                 <!-- Fornecedor -->
                 <div class="input-field col-12">
                     <label for="codfor">Fornecedor</label>
                     <select name="codfor[]" id="codfor" class="form-select">
                         <!-- <option disabled>Clique para escolher </option>  -->
                         <?php
-                        $querySelect = $link->query("select id, nome from tb_fornecedores ");
-                        while ($registros = $querySelect->fetch_assoc()):
-                            $id = $registros['id'];
-                            $nome = $registros['nome'];
-                            if ($id == $codfor) {
-                                echo '<option selected="seleted" value=' . $id . '>' . $nome . '</option>';
-                            } else {
+                            $str_sql = "select a.id, nome from tb_fornecedores a, tb_prodxforn b where a.id = b.id_forn and b.id_prod = " . $id;
+                            $querySelect = $link->query($str_sql);
+                            while ($registros = $querySelect->fetch_assoc()):
+                                $id = $registros['id'];
+                                $nome = $registros['nome'];
                                 echo '<option value=' . $id . '>' . $nome . '</option>';
-                            }
-                        endwhile;
-                        echo '</select>';
+                            endwhile;
+                    echo '</select>';
 
                         ?>
                 </div>
