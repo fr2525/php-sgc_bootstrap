@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 02/12/2026 às 20:41
+-- Tempo de geração: 04/12/2026 às 00:05
 -- Versão do servidor: 10.11.16-MariaDB
 -- Versão do PHP: 8.5.12
 
@@ -771,6 +771,25 @@ INSERT INTO `tb_produtos` (`id`, `codbar`, `codgrupo`, `descricao`, `descresu`, 
 -- --------------------------------------------------------
 
 --
+-- Estrutura para tabela `tb_prodxforn`
+--
+
+CREATE TABLE `tb_prodxforn` (
+  `id` int(11) NOT NULL,
+  `id_prod` int(11) NOT NULL,
+  `id_forn` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Despejando dados para a tabela `tb_prodxforn`
+--
+
+INSERT INTO `tb_prodxforn` (`id`, `id_prod`, `id_forn`) VALUES
+(1, 469, 2);
+
+-- --------------------------------------------------------
+
+--
 -- Estrutura para tabela `tb_servicos`
 --
 
@@ -1096,6 +1115,14 @@ ALTER TABLE `tb_produtos`
   ADD KEY `descricao` (`descricao`);
 
 --
+-- Índices de tabela `tb_prodxforn`
+--
+ALTER TABLE `tb_prodxforn`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `ind_prod` (`id_prod`),
+  ADD KEY `ind_forn` (`id_forn`);
+
+--
 -- Índices de tabela `tb_servicos`
 --
 ALTER TABLE `tb_servicos`
@@ -1183,6 +1210,12 @@ ALTER TABLE `tb_notas`
 --
 ALTER TABLE `tb_operador`
   MODIFY `codoperador` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=35;
+
+--
+-- AUTO_INCREMENT de tabela `tb_prodxforn`
+--
+ALTER TABLE `tb_prodxforn`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT de tabela `tb_servicos`
