@@ -23,7 +23,8 @@ if ($querySelect->num_rows == 0) {
     echo "<script>alert('Problema no cadastro de produtos, não encontrou algum registro relacionado')</script>";
     echo "<script>location.href='lista_produtos.php'</script>";
     exit();
-};
+}
+;
 
 while ($registros = $querySelect->fetch_assoc()):
     $id = $registros['id'];
@@ -43,7 +44,8 @@ while ($registros = $querySelect->fetch_assoc()):
     $indlucro = $registros['indlucro'];
     $dtultvenda = $registros['dtultvenda'];
     $dtcadastro = $registros['dtcadastro'];
-    $Ativo = ($registros['Ativo'] = 1) ? 'Sim' : 'Não';
+    //$Ativo = ($registros['Ativo'] = 1) ? 'Sim' : 'Não';
+    $Ativo = $registros['Ativo'];
     $Precocusto = $registros['Precocusto'];
 endwhile;
 
@@ -72,8 +74,8 @@ endwhile;
                 </div>
                 <div class="input-field col-2">
                     <label for="codbar">Cod. Barra</label>
-                    <input type="text" class="form-control" name="codbar" id="codbar" 
-                        value="<?php echo $codbar ?>" maxlength="13" required>
+                    <input type="text" class="form-control" name="codbar" id="codbar" value="<?php echo $codbar ?>"
+                        maxlength="13" required>
                 </div>
                 <!-- Unidade -->
                 <div class="input-field col-2">
@@ -96,7 +98,6 @@ endwhile;
                         ?>
                 </div>
             </div>
-
             <!-- seleção do grupo para ver o codigo pela descricao  -->
             <div class="row mb-4">
                 <div class="input-field col-4">
@@ -118,6 +119,89 @@ endwhile;
 
                         ?>
                 </div>
+                <!-- Campo Ativo/Inativo -->
+                <div class="input-field col-1">
+<!--                    <label for="Ativo">Ativo ?</label> -->
+<!--                    <input type="text" class="form-control" name="Ativo" id="Ativo" value="<?php echo $Ativo ?>"  -->
+<!--                        maxlength="1">  -->
+                  <?php if $Ativo ==1 {
+                  ?>          
+                      <input type="radio" id="ativo" name="ativo" value="<?php echo $Ativo ?>" Checked>
+                      <label for="ativo">Ativo</label><br>
+                      <input type="radio" id="inativo" name="inativo" value="<?php echo $Ativo ?>">
+                      <label for="inativo">Inativo</label><br>
+
+                <?php } 
+                    else {
+                      <input type="radio" id="ativo" name="ativo" value="<?php echo $Ativo ?>">
+                      <label for="ativo">Ativo</label><br>
+                      <input type="radio" id="inativo" name="inativo" value="<?php echo $Ativo ?>" Checked>
+                      <label for="inativo">Inativo</label><br>
+
+                  }           
+                  ?>
+
+</div>
+  
+            </div>
+            <div class="row mb-4">
+                <!-- Quero um card aqui - inicio-->
+                <!-- Campo precocusto -->
+                <div class="input-field col-1">
+                    <label for="Precocusto">R$ Custo</label>
+                    <input type="text" class="form-control" name="Precocusto" id="Precocusto"
+                        value="<?php echo number_format($Precocusto, 2, ',', '.'); ?>"
+                        onblur="javascript:this.value=formataValor(this.value);">
+
+                </div>
+
+                <!-- Campo indice de lucro -->
+                <div class="input-field col-1">
+                    <label for="indlucro">% Lucro</label>
+                    <input type="text" class="form-control" name="indlucro" id="indlucro"
+                        value="<?php echo number_format($indlucro, 2, ',', '.'); ?>"
+                        onblur="javascript:this.value=formataValor(this.value);">
+
+                </div>
+     
+                <!-- Campo prevenda1 -->
+                <div class="input-field col-1">
+                    <label for="prevenda1">Preço 1</label>
+                    <input type="text" class="form-control" name="prevenda1" id="prevenda1"
+                        value="<?php echo number_format($prevenda1, 2, ',', '.'); ?>"
+                        onblur="javascript:this.value=formataValor(this.value);">
+
+                </div>
+
+                <!-- Campo prevenda2 -->
+                <div class="input-field col-1">
+                    <label for="prevenda2">Preço 2</label>
+                    <input type="text" class="form-control" name="prevenda2" id="prevenda2"
+                        value="<?php echo number_format($prevenda2, 2, ',', '.'); ?>"
+                        onblur="javascript:this.value=formataValor(this.value);">
+
+                </div>
+                <!-- Campo prevenda3 -->
+                <div class="input-field col-1">
+                    <label for="prevenda3">Preço 3</label>
+                    <input type="text" class="form-control" name="prevenda3" id="prevenda3"
+                        value="<?php echo number_format($prevenda3, 2, ',', '.'); ?>"
+                        onblur="javascript:this.value=formataValor(this.value);">
+
+                </div>
+                <!-- Campo prevenda4 -->
+                <div class="input-field col-1">
+                    <label for="prevenda4">Preço 4</label>
+                    <input type="text" class="form-control" name="prevenda4" id="prevenda4"
+                        value="<?php echo number_format($prevenda4, 2, ',', '.'); ?>"
+                        onblur="javascript:this.value=formataValor(this.value);">
+
+                </div>
+                <!-- Quero um card aqui - Fim-->
+   <!--         </div>
+            <div class="row mb-4">  -->
+
+                <!-- Quero outro card aqui - inicio-->
                 <!-- Estoque  Inicial -->
                 <div class="input-field col-1">
                     <label for="estinicial">Est.inicial</label>
@@ -144,58 +228,22 @@ endwhile;
                         onblur="javascript:this.value=formataValor(this.value);">
 
                 </div>
-                <!-- Campo precocusto -->
-                <div class="input-field col-2">
-                    <label for="Precocusto">R$ Custo</label>
-                    <input type="text" class="form-control" name="Precocusto" id="Precocusto"
-                        value="<?php echo number_format($Precocusto, 2, ',', '.'); ?>"
-                        onblur="javascript:this.value=formataValor(this.value);">
+
+                <!-- Ultima venda -->
+                <div class="input-field col-2 campo-menor">
+                    <label for="dtultvenda">Ult.venda</label>
+                    <input type="text" class="form-control" name="dtultvenda" id="dtultvenda"
+                        value="<?php echo date('d/m/Y', strtotime($dtultvenda)); ?>" maxlength="10">
 
                 </div>
-
-                <!-- Campo indice de lucro -->
-                <div class="input-field col-2">
-                    <label for="indlucro">% Lucro</label>
-                    <input type="text" class="form-control" name="indlucro" id="indlucro"
-                        value="<?php echo number_format($indlucro, 2, ',', '.'); ?>"
-                        onblur="javascript:this.value=formataValor(this.value);">
+                <!-- dtcadastro -->
+                <div class="input-field col-2 campo-menor">
+                    <label for="dtcadastro">Dta.cadastro</label>
+                    <input type="text" class="form-control" disabled name="dtcadastro" id="dtcadastro"
+                        value="<?php echo date('d/m/Y', strtotime($dtcadastro)); ?>" maxlength="10">
 
                 </div>
-            </div>
-            <div class="row mb-4">
-                <!-- Campo prevenda1 -->
-                <div class="input-field col-2">
-                    <label for="prevenda1">Preço 1</label>
-                    <input type="text" class="form-control" name="prevenda1" id="prevenda1"
-                        value="<?php echo number_format($prevenda1, 2, ',', '.'); ?>"
-                        onblur="javascript:this.value=formataValor(this.value);">
-
-                </div>
-
-                <!-- Campo prevenda2 -->
-                <div class="input-field col-2">
-                    <label for="prevenda2">Preço 2</label>
-                    <input type="text" class="form-control" name="prevenda2" id="prevenda2"
-                        value="<?php echo number_format($prevenda2, 2, ',', '.'); ?>"
-                        onblur="javascript:this.value=formataValor(this.value);">
-
-                </div>
-                <!-- Campo prevenda3 -->
-                <div class="input-field col-2">
-                    <label for="prevenda3">Preço 3</label>
-                    <input type="text" class="form-control" name="prevenda3" id="prevenda3"
-                        value="<?php echo number_format($prevenda3, 2, ',', '.'); ?>"
-                        onblur="javascript:this.value=formataValor(this.value);">
-
-                </div>
-                <!-- Campo prevenda4 -->
-                <div class="input-field col-2">
-                    <label for="prevenda4">Preço 4</label>
-                    <input type="text" class="form-control" name="prevenda4" id="prevenda4"
-                        value="<?php echo number_format($prevenda4, 2, ',', '.'); ?>"
-                        onblur="javascript:this.value=formataValor(this.value);">
-
-                </div>
+                <!-- Quero outro card aqui - Fim -->
 
             </div>
 
@@ -203,7 +251,7 @@ endwhile;
             <div class="row mb-4">
 
                 <!-- Fornecedor -->
-                <div class="input-field col-7">
+                <div class="input-field col-12">
                     <label for="codfor">Fornecedor</label>
                     <select name="codfor[]" id="codfor" class="form-select">
                         <!-- <option disabled>Clique para escolher </option>  -->
@@ -221,28 +269,6 @@ endwhile;
                         echo '</select>';
 
                         ?>
-                </div>
-                <!-- Ultima venda -->
-                <div class="input-field col-2">
-                    <label for="dtultvenda">Ultima venda</label>
-                    <input type="text" class="form-control" name="dtultvenda" id="dtultvenda"
-                        value="<?php echo date('d/m/Y', strtotime($dtultvenda)); ?>" maxlength="2">
-
-                </div>
-                <!-- dtcadastro -->
-                <div class="input-field col-2">
-                    <label for="dtcadastro">Data cadastro</label>
-                    <input type="text" class="form-control" disabled name="dtcadastro" id="dtcadastro"
-                        value="<?php echo date('d/m/Y', strtotime($dtcadastro)); ?>" maxlength="4">
-
-                </div>
-
-                <!-- Campo Ativo/Inativo -->
-                <div class="input-field col-1">
-                    <label for="Ativo">Ativo ?</label>
-                    <input type="text" class="form-control" name="Ativo" id="Ativo" value="<?php echo $Ativo ?>"
-                        maxlength="1">
-
                 </div>
 
             </div>

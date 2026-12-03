@@ -13,3 +13,7 @@
   margin-bottom: 4px;    /* Padrão é 8px ou 20px dependendo da versão */
   height: 2.2rem;        /* Opcional: deixa a altura do campo mais compacta */
 }
+.campo-menor {
+  width: 150px; /* ou use max-width: 90px; para manter responsividade */
+  box-sizing: border-box; /* mantém borda e padding dentro da largura definida */
+}

@@ -12,10 +12,10 @@
 
     <!-- lib de icons -->
     <link rel="stylesheet" href="https://cdn.linearicons.com/free/1.0.0/icon-font.min.css">
-    
+        
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     
-
+    <link rel="stylesheet" href="../libs/infosis.css">
     
     <title>Gerenciamento comercial</title>
 </head>
