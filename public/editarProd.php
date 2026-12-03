@@ -120,25 +120,37 @@ endwhile;
                         ?>
                 </div>
                 <!-- Campo Ativo/Inativo -->
-                <div class="input-field col-1">
-<!--                    <label for="Ativo">Ativo ?</label> -->
-<!--                    <input type="text" class="form-control" name="Ativo" id="Ativo" value="<?php echo $Ativo ?>"  -->
-<!--                        maxlength="1">  -->
-                  <?php if $Ativo ==1 {
-                  ?>          
-                      <input type="radio" id="ativo" name="ativo" value="<?php echo $Ativo ?>" Checked>
-                      <label for="ativo">Ativo</label><br>
-                      <input type="radio" id="inativo" name="inativo" value="<?php echo $Ativo ?>">
-                      <label for="inativo">Inativo</label><br>
+                <div class="input-field col-4 mt-5 ">
+                  <?php if ($Ativo ==1) {
+                  ?>    
 
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="btnativo" id="btnativo" checked>
+                        <label class="form-check-label" for="btnativo">
+                            Ativo
+                        </label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="btnInativo" id="btnInativo">
+                        <label class="form-check-label" for="btnInativo">
+                            Inativo
+                        </label>
+                    </div>
+                  
                 <?php } 
                     else {
-                      <input type="radio" id="ativo" name="ativo" value="<?php echo $Ativo ?>">
-                      <label for="ativo">Ativo</label><br>
-                      <input type="radio" id="inativo" name="inativo" value="<?php echo $Ativo ?>" Checked>
-                      <label for="inativo">Inativo</label><br>
-
-                  }           
+                        ?>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" id="ativo" value="Ativo">
+                        <label class="form-check-label" for="ativo">Ativo</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" id="inativo" value="Inativo" checked>
+                        <label class="form-check-label" for="ativo">Inativo</label>                    
+                    </div>
+                <?PHP
+                  }       
+                    
                   ?>
 
 </div>
