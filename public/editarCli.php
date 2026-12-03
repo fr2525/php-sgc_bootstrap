@@ -17,6 +17,13 @@ $str_sql = "select id,cpf_cnpj,nome,endereco,numero
 
 $querySelect = $link->query($str_sql);
 
+if ($querySelect->num_rows == 0) {
+    echo "<script>alert('Problema no cadastro de clientes, não encontrou algum registro relacionado')</script>";
+    echo "<script>location.href='lista_clientes.php'</script>";
+    exit();
+}
+;
+
 while ($registros = $querySelect->fetch_assoc()):
     $id = $registros['id'];
     $cpf_cnpj = formatarCpfCnpj($registros['cpf_cnpj']);

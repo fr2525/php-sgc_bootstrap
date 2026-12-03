@@ -3,7 +3,7 @@ session_start();
 include_once '../includes/header.inc.php';
 include_once '../includes/menu.inc.php';
 include_once('../banco_de_dados/conexao.php');
-
+include_once '../funcoes.php';
 
 $id = filter_input(INPUT_GET, 'id', FILTER_SANITIZE_NUMBER_INT);
 $_SESSION['id'] = $id;
@@ -21,11 +21,9 @@ $querySelect = $link->query($str_sql);
 
 if ($querySelect->num_rows == 0) {
     echo "<script>alert('Problema no cadastro de produtos, não encontrou algum registro relacionado')</script>";
-
     echo "<script>location.href='lista_produtos.php'</script>";
     exit();
-}
-;
+};
 
 while ($registros = $querySelect->fetch_assoc()):
     $id = $registros['id'];
@@ -67,181 +65,194 @@ endwhile;
         <form action="../banco_de_dados/updateProd.php" id="formEditarprod" method="post" class="col-12">
             <div class="row mb-4">
                 <!-- Campo descricao -->
-                    <div class="input-field col-8">
-                        <input type="text" name="descricao" id="descricao" value="<?php echo $descricao ?>"
-                            maxlength="30" required="" autofocus>
-                        <label for="descricao">descricao</label>
-                    </div>
-                    <div class="input-field col-4">
-                        <input type="text" name="codbar" id="codbar" value="<?php echo $codbar ?>" maxlength="13"
-                            required="">
-                        <label for="codbar">Cod. Barra</label>
-                    </div>
-                <!-- seleçcao do grupo para ver o codigo pela descricao  -->
-                <div class="row mb-4">
-
-                    <!-- Unidade -->
-                    <div class="input-field col-2">
-                        <select name="uni_cod[]" id="unidade">
-                            <!-- <option disabled> Clique para escolher </option>  -->
-                            <?php
-                            $querySelect = $link->query("select uni_cod, uni_desc from tb_uni ");
-                            while ($registros = $querySelect->fetch_assoc()):
-                                $id = $registros['uni_cod'];
-                                $desc = $registros['uni_desc'];
-                                if ($id == $unidade) {
-                                    echo '<option selected="seleted" value=' . $id . '>' . $desc . '</option>';
-                                } else {
-                                    echo '<option value=' . $id . '>' . $desc . '</option>';
-                                }
-                            endwhile;
-                            echo '</select>';
-                            echo '<label for="unidade">Unidade</label>';
-                            ?>
-                    </div>
-
-
-                    <div class="input-field col-4">
-                        <select name="codgrupo[]" id="codgrupo">
-                            <!-- <option disabled>Clique para escolher </option>  -->
-                            <?php
-                            $querySelect = $link->query("select id, descricao as grupo from tb_grupos ");
-                            while ($registros = $querySelect->fetch_assoc()):
-                                $id = $registros['id'];
-                                $grupo = $registros['grupo'];
-                                if ($id == $codgrupo) {
-                                    echo '<option selected="seleted" value=' . $id . '>' . $grupo . '</option>';
-                                } else {
-                                    echo '<option value=' . $id . '>' . $grupo . '</option>';
-                                }
-                            endwhile;
-                            echo '</select>';
-                            echo '<label for="codgrupo">Grupo do produto</label>';
-                            ?>
-                    </div>
-                    <!-- Estoque  Inicial -->
-                    <div class="input-field col-2">
-                        <input type="text" name="estinicial" id="estinicial"
-                            value="<?php echo number_format($estinicial, 2, ',', '.'); ?>"
-                            onblur="javascript:this.value=formataValor(this.value);">
-                        <label for="estinicial">Estoque inicial</label>
-                    </div>
-
-                    <!-- Estoque  Atual -->
-                    <div class="input-field col-2">
-                        <input type="text" name="estatual" id="estatual"
-                            value="<?php echo number_format($estatual, 2, ',', '.'); ?>"
-                            onblur="javascript:this.value=formataValor(this.value);">
-                        <label for="estatual">Estoque atual</label>
-                    </div>
-
-                    <!-- Campo Estoque Minimo -->
-                    <div class="input-field col-2">
-                        <input type="text" name="minimo" id="minimo"
-                            value="<?php echo number_format($minimo, 2, ',', '.'); ?>"
-                            onblur="javascript:this.value=formataValor(this.value);">
-                        <label for="minimo">Estoque minimo</label>
-                    </div>
+                <div class="input-field col-8">
+                    <label for="descricao">Descricao</label>
+                    <input type="text" class="form-control" name="descricao" id="descricao"
+                        value="<?php echo $descricao ?>" maxlength="60" required autofocus>
                 </div>
+                <div class="input-field col-2">
+                    <label for="codbar">Cod. Barra</label>
+                    <input type="text" class="form-control" name="codbar" id="codbar" 
+                        value="<?php echo $codbar ?>" maxlength="13" required>
+                </div>
+                <!-- Unidade -->
+                <div class="input-field col-2">
+                    <label for="unidade">Unidade</label>
+                    <select name="uni_cod[]" id="unidade" class="form-select">
+                        <!-- <option disabled> Clique para escolher </option>  -->
+                        <?php
+                        $querySelect = $link->query("select uni_cod, uni_desc from tb_uni ");
+                        while ($registros = $querySelect->fetch_assoc()):
+                            $id = $registros['uni_cod'];
+                            $desc = $registros['uni_desc'];
+                            if ($id == $unidade) {
+                                echo '<option selected="seleted" value=' . $id . '>' . $desc . '</option>';
+                            } else {
+                                echo '<option value=' . $id . '>' . $desc . '</option>';
+                            }
+                        endwhile;
+                        echo '</select>';
 
-                <div class="row">
-                    <!-- Campo precocusto -->
-                    <div class="input-field col-2">
-                        <input type="text" name="Precocusto" id="Precocusto"
-                            value="<?php echo number_format($Precocusto, 2, ',', '.'); ?>"
-                            onblur="javascript:this.value=formataValor(this.value);">
-                        <label for="Precocusto">R$ Custo</label>
-                    </div>
+                        ?>
+                </div>
+            </div>
 
-                    <!-- Campo indice de lucro -->
-                    <div class="input-field col-2">
-                        <input type="text" name="indlucro" id="indlucro"
-                            value="<?php echo number_format($indlucro, 2, ',', '.'); ?>"
-                            onblur="javascript:this.value=formataValor(this.value);">
-                        <label for="indlucro">% Lucro</label>
-                    </div>
+            <!-- seleção do grupo para ver o codigo pela descricao  -->
+            <div class="row mb-4">
+                <div class="input-field col-4">
+                    <label for="codgrupo">Grupo do produto</label>
+                    <select name="codgrupo[]" id="codgrupo" class="form-select">
+                        <!-- <option disabled>Clique para escolher </option>  -->
+                        <?php
+                        $querySelect = $link->query("select id, descricao as grupo from tb_grupos ");
+                        while ($registros = $querySelect->fetch_assoc()):
+                            $id = $registros['id'];
+                            $grupo = $registros['grupo'];
+                            if ($id == $codgrupo) {
+                                echo '<option selected="seleted" value=' . $id . '>' . $grupo . '</option>';
+                            } else {
+                                echo '<option value=' . $id . '>' . $grupo . '</option>';
+                            }
+                        endwhile;
+                        echo '</select>';
 
-                    <!-- Campo prevenda1 -->
-                    <div class="input-field col-2">
-                        <input type="text" name="prevenda1" id="prevenda1"
-                            value="<?php echo number_format($prevenda1, 2, ',', '.'); ?>"
-                            onblur="javascript:this.value=formataValor(this.value);">
-                        <label for="prevenda1">Preço 1</label>
-                    </div>
-
-                    <!-- Campo prevenda2 -->
-                    <div class="input-field col-2">
-                        <input type="text" name="prevenda2" id="prevenda2"
-                            value="<?php echo number_format($prevenda2, 2, ',', '.'); ?>"
-                            onblur="javascript:this.value=formataValor(this.value);">
-                        <label for="prevenda2">Preço 2</label>
-                    </div>
-                    <!-- Campo prevenda3 -->
-                    <div class="input-field col-2">
-                        <input type="text" name="prevenda3" id="prevenda3"
-                            value="<?php echo number_format($prevenda3, 2, ',', '.'); ?>"
-                            onblur="javascript:this.value=formataValor(this.value);">
-                        <label for="prevenda3">Preço 3</label>
-                    </div>
-                    <!-- Campo prevenda4 -->
-                    <div class="input-field col-2">
-                        <input type="text" name="prevenda4" id="prevenda4"
-                            value="<?php echo number_format($prevenda4, 2, ',', '.'); ?>"
-                            onblur="javascript:this.value=formataValor(this.value);">
-                        <label for="prevenda4">Preço 4</label>
-                    </div>
+                        ?>
+                </div>
+                <!-- Estoque  Inicial -->
+                <div class="input-field col-1">
+                    <label for="estinicial">Est.inicial</label>
+                    <input type="text" class="form-control" name="estinicial" id="estinicial"
+                        value="<?php echo number_format($estinicial, 2, ',', '.'); ?>"
+                        onblur="javascript:this.value=formataValor(this.value);">
 
                 </div>
 
-                <!-- Outros campos -->
-                <div class="row">
-
-                    <!-- Fornecedor -->
-                    <div class="input-field col-7">
-                        <select name="codfor[]" id="codfor">
-                            <!-- <option disabled>Clique para escolher </option>  -->
-                            <?php
-                            $querySelect = $link->query("select id, nome from tb_fornecedores ");
-                            while ($registros = $querySelect->fetch_assoc()):
-                                $id = $registros['id'];
-                                $nome = $registros['nome'];
-                                if ($id == $codfor) {
-                                    echo '<option selected="seleted" value=' . $id . '>' . $nome . '</option>';
-                                } else {
-                                    echo '<option value=' . $id . '>' . $nome . '</option>';
-                                }
-                            endwhile;
-                            echo '</select>';
-                            echo '<label for="codfor">Fornecedor</label>';
-                            ?>
-                    </div>
-                    <!-- Ultima venda -->
-                    <div class="input-field col-2">
-                        <input type="text" name="dtultvenda" id="dtultvenda"
-                            value="<?php echo date('d/m/Y', strtotime($dtultvenda)); ?>" maxlength="2">
-                        <label for="dtultvenda">Ultima venda</label>
-                    </div>
-                    <!-- dtcadastro -->
-                    <div class="input-field col-2">
-                        <input type="text" disabled name="dtcadastro" id="dtcadastro"
-                            value="<?php echo date('d/m/Y', strtotime($dtcadastro)); ?>" maxlength="4">
-                        <label for="dtcadastro">Data cadastro</label>
-                    </div>
-
-                    <!-- Campo Ativo/Inativo -->
-                    <div class="input-field col-1">
-                        <input type="text" name="Ativo" id="Ativo" value="<?php echo $Ativo ?>" maxlength="1">
-                        <label for="Ativo">Ativo ?</label>
-                    </div>
+                <!-- Estoque  Atual -->
+                <div class="input-field col-1">
+                    <label for="estatual">Est.atual</label>
+                    <input type="text" class="form-control" name="estatual" id="estatual"
+                        value="<?php echo number_format($estatual, 2, ',', '.'); ?>"
+                        onblur="javascript:this.value=formataValor(this.value);">
 
                 </div>
 
-                <!-- Outros campos -->
-                <div class="row">
+                <!-- Campo Estoque Minimo -->
+                <div class="input-field col-1">
+                    <label for="minimo">Est. minimo</label>
+                    <input type="text" class="form-control" name="minimo" id="minimo"
+                        value="<?php echo number_format($minimo, 2, ',', '.'); ?>"
+                        onblur="javascript:this.value=formataValor(this.value);">
+
+                </div>
+                <!-- Campo precocusto -->
+                <div class="input-field col-2">
+                    <label for="Precocusto">R$ Custo</label>
+                    <input type="text" class="form-control" name="Precocusto" id="Precocusto"
+                        value="<?php echo number_format($Precocusto, 2, ',', '.'); ?>"
+                        onblur="javascript:this.value=formataValor(this.value);">
 
                 </div>
 
-                <!--
+                <!-- Campo indice de lucro -->
+                <div class="input-field col-2">
+                    <label for="indlucro">% Lucro</label>
+                    <input type="text" class="form-control" name="indlucro" id="indlucro"
+                        value="<?php echo number_format($indlucro, 2, ',', '.'); ?>"
+                        onblur="javascript:this.value=formataValor(this.value);">
+
+                </div>
+            </div>
+            <div class="row mb-4">
+                <!-- Campo prevenda1 -->
+                <div class="input-field col-2">
+                    <label for="prevenda1">Preço 1</label>
+                    <input type="text" class="form-control" name="prevenda1" id="prevenda1"
+                        value="<?php echo number_format($prevenda1, 2, ',', '.'); ?>"
+                        onblur="javascript:this.value=formataValor(this.value);">
+
+                </div>
+
+                <!-- Campo prevenda2 -->
+                <div class="input-field col-2">
+                    <label for="prevenda2">Preço 2</label>
+                    <input type="text" class="form-control" name="prevenda2" id="prevenda2"
+                        value="<?php echo number_format($prevenda2, 2, ',', '.'); ?>"
+                        onblur="javascript:this.value=formataValor(this.value);">
+
+                </div>
+                <!-- Campo prevenda3 -->
+                <div class="input-field col-2">
+                    <label for="prevenda3">Preço 3</label>
+                    <input type="text" class="form-control" name="prevenda3" id="prevenda3"
+                        value="<?php echo number_format($prevenda3, 2, ',', '.'); ?>"
+                        onblur="javascript:this.value=formataValor(this.value);">
+
+                </div>
+                <!-- Campo prevenda4 -->
+                <div class="input-field col-2">
+                    <label for="prevenda4">Preço 4</label>
+                    <input type="text" class="form-control" name="prevenda4" id="prevenda4"
+                        value="<?php echo number_format($prevenda4, 2, ',', '.'); ?>"
+                        onblur="javascript:this.value=formataValor(this.value);">
+
+                </div>
+
+            </div>
+
+            <!-- Outros campos -->
+            <div class="row mb-4">
+
+                <!-- Fornecedor -->
+                <div class="input-field col-7">
+                    <label for="codfor">Fornecedor</label>
+                    <select name="codfor[]" id="codfor" class="form-select">
+                        <!-- <option disabled>Clique para escolher </option>  -->
+                        <?php
+                        $querySelect = $link->query("select id, nome from tb_fornecedores ");
+                        while ($registros = $querySelect->fetch_assoc()):
+                            $id = $registros['id'];
+                            $nome = $registros['nome'];
+                            if ($id == $codfor) {
+                                echo '<option selected="seleted" value=' . $id . '>' . $nome . '</option>';
+                            } else {
+                                echo '<option value=' . $id . '>' . $nome . '</option>';
+                            }
+                        endwhile;
+                        echo '</select>';
+
+                        ?>
+                </div>
+                <!-- Ultima venda -->
+                <div class="input-field col-2">
+                    <label for="dtultvenda">Ultima venda</label>
+                    <input type="text" class="form-control" name="dtultvenda" id="dtultvenda"
+                        value="<?php echo date('d/m/Y', strtotime($dtultvenda)); ?>" maxlength="2">
+
+                </div>
+                <!-- dtcadastro -->
+                <div class="input-field col-2">
+                    <label for="dtcadastro">Data cadastro</label>
+                    <input type="text" class="form-control" disabled name="dtcadastro" id="dtcadastro"
+                        value="<?php echo date('d/m/Y', strtotime($dtcadastro)); ?>" maxlength="4">
+
+                </div>
+
+                <!-- Campo Ativo/Inativo -->
+                <div class="input-field col-1">
+                    <label for="Ativo">Ativo ?</label>
+                    <input type="text" class="form-control" name="Ativo" id="Ativo" value="<?php echo $Ativo ?>"
+                        maxlength="1">
+
+                </div>
+
+            </div>
+
+            <!-- Outros campos -->
+            <div class="row">
+
+            </div>
+
+            <!--
    dtultvenda , 
    dtcadastro , 
    Ativo      ,
@@ -255,18 +266,16 @@ endwhile;
    PRD_DCM    , 
    PRD_ICM    , 
    PRD_DCP    , 
-   Precocusto , 
    PRD_TPP    ,
         -->
 
-                <!-- Botões -->
-                <div class="input-field col-12">
-                    <input type="submit" value="Alterar" class="btn blue">
-                    <a href="lista_produtos.php" class="btn red">Voltar</a>
-                </div>
-
+            <!-- Botões -->
+            <div class="container mb-4 mt-4">
+                <button type="submit" class="btn btn-primary">Alterar</button>
+                <a href="lista_produtos.php"><button type="button" class="btn btn-link">Voltar</button></a>
             </div>
         </form>
     </div>
+</div>
 
-    <?php include_once('../includes/footer.inc.php') ?>
+<?php include_once('../includes/footer.inc.php') ?>
