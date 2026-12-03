@@ -8,11 +8,11 @@ include_once '../funcoes.php';
 $id = filter_input(INPUT_GET, 'id', FILTER_SANITIZE_NUMBER_INT);
 $_SESSION['id'] = $id;
 $str_sql = "select a.id,a.descricao as descricao,a.codbar,a.codgrupo, b.descricao as descgrupo,a.descresu
-                            ,a.estinicial,a.estatual,a.minimo,a.unidade,a.codfor,c.nome as nomefor
+                            ,a.estinicial,a.estatual,a.minimo,a.unidade,a.codfor
                             ,a.indlucro,a.prevenda1,a.prevenda2,a.prevenda3,a.prevenda4, dtultvenda,dtcadastro
                             ,Ativo,PRD_CFO,PRD_IPI,PRD_CLF,PRD_ICM,Precocusto 
-                            from tb_produtos a, tb_grupos b, tb_fornecedores c 
-                            where a.id='$id' and a.codgrupo = b.id AND a.codfor = c.id;";
+                            from tb_produtos a, tb_grupos b 
+                            where a.id='$id' and a.codgrupo = b.id;";
 
 //echo "str_sql " . $str_sql;
 //exit();
@@ -120,10 +120,10 @@ endwhile;
                         ?>
                 </div>
                 <!-- Campo Ativo/Inativo -->
-                <div class="input-field col-4 mt-5 ">
+                
+                <div class="input-field col-6 mt-5 d-flex justify-content-end">
                   <?php if ($Ativo ==1) {
                   ?>    
-
                     <div class="form-check form-check-inline">
                       <input class="form-check-input" type="radio" name="btnativo" id="btnativo" checked>
                         <label class="form-check-label" for="btnativo">
@@ -131,8 +131,8 @@ endwhile;
                         </label>
                     </div>
                     <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="btnInativo" id="btnInativo">
-                        <label class="form-check-label" for="btnInativo">
+                        <input class="form-check-input" type="radio" name="btnativo" id="btnInativo">
+                        <label class="form-check-label" for="btnativo">
                             Inativo
                         </label>
                     </div>
@@ -141,12 +141,16 @@ endwhile;
                     else {
                         ?>
                     <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="checkbox" id="ativo" value="Ativo">
-                        <label class="form-check-label" for="ativo">Ativo</label>
+                      <input class="form-check-input" type="radio" name="btnativo" id="btnativo" >
+                        <label class="form-check-label" for="btnativo">
+                            Ativo
+                        </label>
                     </div>
                     <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="checkbox" id="inativo" value="Inativo" checked>
-                        <label class="form-check-label" for="ativo">Inativo</label>                    
+                        <input class="form-check-input" type="radio" name="btnativo" id="btnInativo" checked>
+                        <label class="form-check-label" for="btnativo">
+                            Inativo
+                        </label>
                     </div>
                 <?PHP
                   }       
