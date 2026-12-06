@@ -10,7 +10,7 @@ $_SESSION['id'] = $id;
 $str_sql = "select a.id,a.descricao as descricao,a.codbar,a.codgrupo, b.descricao as descgrupo,a.descresu
                             ,a.estinicial,a.estatual,a.minimo,a.unidade,a.codfor
                             ,a.indlucro,a.prevenda1,a.prevenda2,a.prevenda3,a.prevenda4, dtultvenda,dtcadastro
-                            ,Ativo,PRD_CFO,PRD_IPI,PRD_CLF,PRD_ICM,Precocusto 
+                            ,Ativo,PRD_CFO,PRD_IPI,PRD_CLF,PRD_ICM,precocusto 
                             from tb_produtos a, tb_grupos b 
                             where a.id='$id' and a.codgrupo = b.id;";
 
@@ -46,7 +46,7 @@ while ($registros = $querySelect->fetch_assoc()):
     $dtcadastro = $registros['dtcadastro'];
     //$Ativo = ($registros['Ativo'] = 1) ? 'Sim' : 'Não';
     $Ativo = $registros['Ativo'];
-    $Precocusto = $registros['Precocusto'];
+    $precocusto = $registros['precocusto'];
 endwhile;
 
 ?>
@@ -163,9 +163,9 @@ endwhile;
                 <!-- Quero um card aqui - inicio-->
                 <!-- Campo precocusto -->
                 <div class="input-field col-1">
-                    <label for="Precocusto">R$ Custo</label>
-                    <input type="text" class="form-control" name="Precocusto" id="Precocusto"
-                        value="<?php echo number_format($Precocusto, 2, ',', '.'); ?>"
+                    <label for="precocusto">R$ Custo</label>
+                    <input type="text" class="form-control" name="precocusto" id="precocusto"
+                        value="<?php echo number_format($precocusto, 2, ',', '.'); ?>"
                         onblur="javascript:this.value=formataValor(this.value);">
 
                 </div>
@@ -267,7 +267,7 @@ endwhile;
                 <!-- Fornecedor -->
                 <div class="input-field col-12">
                     <label for="codfor">Fornecedor</label>
-                    <select name="codfor[]" id="codfor" class="form-select">
+                    <select name="codfor[]" id="codfor" class="form-select" disabled>
                         <!-- <option disabled>Clique para escolher </option>  -->
                         <?php
                         $str_sql = "select a.id, nome from tb_fornecedores a, tb_prodxforn b where a.id = b.id_forn and b.id_prod = " . $id;
