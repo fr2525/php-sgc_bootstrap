@@ -120,45 +120,44 @@ endwhile;
                         ?>
                 </div>
                 <!-- Campo Ativo/Inativo -->
-                
-                <div class="input-field col-6 mt-5 d-flex justify-content-end">
-                  <?php if ($Ativo ==1) {
-                  ?>    
-                    <div class="form-check form-check-inline">
-                      <input class="form-check-input" type="radio" name="btnativo" id="btnativo" checked>
-                        <label class="form-check-label" for="btnativo">
-                            Ativo
-                        </label>
-                    </div>
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="btnativo" id="btnInativo">
-                        <label class="form-check-label" for="btnativo">
-                            Inativo
-                        </label>
-                    </div>
-                  
-                <?php } 
-                    else {
-                        ?>
-                    <div class="form-check form-check-inline">
-                      <input class="form-check-input" type="radio" name="btnativo" id="btnativo" >
-                        <label class="form-check-label" for="btnativo">
-                            Ativo
-                        </label>
-                    </div>
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="btnativo" id="btnInativo" checked>
-                        <label class="form-check-label" for="btnativo">
-                            Inativo
-                        </label>
-                    </div>
-                <?PHP
-                  }       
-                    
-                  ?>
 
-</div>
-  
+                <div class="input-field col-6 mt-5 d-flex justify-content-end">
+                    <?php if ($Ativo == 1) {
+                        ?>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="btnativo" id="btnativo" checked>
+                            <label class="form-check-label" for="btnativo">
+                                Ativo
+                            </label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="btnativo" id="btnInativo">
+                            <label class="form-check-label" for="btnativo">
+                                Inativo
+                            </label>
+                        </div>
+
+                    <?php } else {
+                        ?>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="btnativo" id="btnativo">
+                            <label class="form-check-label" for="btnativo">
+                                Ativo
+                            </label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="btnativo" id="btnInativo" checked>
+                            <label class="form-check-label" for="btnativo">
+                                Inativo
+                            </label>
+                        </div>
+                        <?PHP
+                    }
+
+                    ?>
+
+                </div>
+
             </div>
             <div class="row mb-4">
                 <!-- Quero um card aqui - inicio-->
@@ -179,7 +178,7 @@ endwhile;
                         onblur="javascript:this.value=formataValor(this.value);">
 
                 </div>
-     
+
                 <!-- Campo prevenda1 -->
                 <div class="input-field col-1">
                     <label for="prevenda1">Preço 1</label>
@@ -214,7 +213,7 @@ endwhile;
 
                 </div>
                 <!-- Quero um card aqui - Fim-->
-   <!--         </div>
+                <!--         </div>
             <div class="row mb-4">  -->
 
                 <!-- Quero outro card aqui - inicio-->
@@ -271,14 +270,14 @@ endwhile;
                     <select name="codfor[]" id="codfor" class="form-select">
                         <!-- <option disabled>Clique para escolher </option>  -->
                         <?php
-                            $str_sql = "select a.id, nome from tb_fornecedores a, tb_prodxforn b where a.id = b.id_forn and b.id_prod = " . $id;
-                            $querySelect = $link->query($str_sql);
-                            while ($registros = $querySelect->fetch_assoc()):
-                                $id = $registros['id'];
-                                $nome = $registros['nome'];
-                                echo '<option value=' . $id . '>' . $nome . '</option>';
-                            endwhile;
-                    echo '</select>';
+                        $str_sql = "select a.id, nome from tb_fornecedores a, tb_prodxforn b where a.id = b.id_forn and b.id_prod = " . $id;
+                        $querySelect = $link->query($str_sql);
+                        while ($registros = $querySelect->fetch_assoc()):
+                            $id = $registros['id'];
+                            $nome = $registros['nome'];
+                            echo '<option value=' . $id . '>' . $nome . '</option>';
+                        endwhile;
+                        echo '</select>';
 
                         ?>
                 </div>
