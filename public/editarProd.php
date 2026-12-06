@@ -212,11 +212,7 @@ endwhile;
                         onblur="javascript:this.value=formataValor(this.value);">
 
                 </div>
-                <!-- Quero um card aqui - Fim-->
-                <!--         </div>
-            <div class="row mb-4">  -->
 
-                <!-- Quero outro card aqui - inicio-->
                 <!-- Estoque  Inicial -->
                 <div class="input-field col-1">
                     <label for="estinicial">Est.inicial</label>
@@ -258,17 +254,16 @@ endwhile;
                         value="<?php echo date('d/m/Y', strtotime($dtcadastro)); ?>" maxlength="10">
 
                 </div>
-                <!-- Quero outro card aqui - Fim -->
 
             </div>
 
-            <div class="row mb-4 col-12">
+            <div class="container">
                 <!-- Fornecedor -->
-                <div class="tabela-centralizada col-6">
+                <div class="tabela-centralizada">
                     <table class="table table-striped">
                         <thead>
                             <tr>
-                                <th>Fornecedor</th>
+                                <th>Fornecedor(es)</th>
                             </tr>
                         </thead>
                         <tbody>
