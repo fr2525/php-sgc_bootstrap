@@ -262,49 +262,29 @@ endwhile;
 
             </div>
 
-            <!-- Outros campos -->
             <div class="row mb-4">
                 <!-- Fornecedor -->
-                <div class="input-field col-12">
-                    <label for="codfor">Fornecedor</label>
-                    <select name="codfor[]" id="codfor" class="form-select" disabled>
-                        <!-- <option disabled>Clique para escolher </option>  -->
-                        <?php
-                        $str_sql = "select a.id, nome from tb_fornecedores a, tb_prodxforn b where a.id = b.id_forn and b.id_prod = " . $id;
-                        $querySelect = $link->query($str_sql);
-                        while ($registros = $querySelect->fetch_assoc()):
-                            $id = $registros['id'];
-                            $nome = $registros['nome'];
-                            echo '<option value=' . $id . '>' . $nome . '</option>';
-                        endwhile;
-                        echo '</select>';
-
-                        ?>
+                <div class="col-6 text-center">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Fornecedor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php
+                            $str_sql = "select a.id, nome from tb_fornecedores a, tb_prodxforn b where a.id = b.id_forn and b.id_prod = " . $id;
+                            $querySelect = $link->query($str_sql);
+                            while ($registros = $querySelect->fetch_assoc()):
+                                $id = $registros['id'];
+                                $nomefor = $registros['nome'];
+                                echo "<td>$nomefor</td>";
+                            endwhile;
+                            ?>
+                        </tbody>
+                    </table>
                 </div>
-
             </div>
-
-            <!-- Outros campos -->
-            <div class="row">
-
-            </div>
-
-            <!--
-   dtultvenda , 
-   dtcadastro , 
-   Ativo      ,
-   PRD_CFO    ,
-   PRD_IPI    , 
-   PRD_SIT    ,
-   PRD_CLF    ,
-   PRD_QTU    , 
-   PRD_DCA    , 
-   PRD_VLA    , 
-   PRD_DCM    , 
-   PRD_ICM    , 
-   PRD_DCP    , 
-   PRD_TPP    ,
-        -->
 
             <!-- Botões -->
             <div class="container mb-4 mt-4">
