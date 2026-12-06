@@ -17,3 +17,7 @@
   width: 150px; /* ou use max-width: 90px; para manter responsividade */
   box-sizing: border-box; /* mantém borda e padding dentro da largura definida */
 }
+.tabela-centralizada {
+  width: 80%; /* precisa ser menor que 100% para sobrar espaço */
+  margin: 0 auto;
+}

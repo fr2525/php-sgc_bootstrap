@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 04/12/2026 às 00:05
+-- Tempo de geração: 06/12/2026 às 15:16
 -- Versão do servidor: 10.11.16-MariaDB
 -- Versão do PHP: 8.5.12
 
@@ -723,15 +723,15 @@ CREATE TABLE `tb_produtos` (
   `estatual` int(11) DEFAULT 0,
   `minimo` int(11) DEFAULT 0,
   `unidade` varchar(2) DEFAULT NULL,
-  `codfor` double DEFAULT NULL,
-  `indlucro` double DEFAULT NULL,
-  `prevenda1` double DEFAULT NULL,
-  `prevenda2` int(11) DEFAULT 0,
-  `prevenda3` int(11) DEFAULT 0,
-  `prevenda4` int(11) DEFAULT 0,
-  `prevenda5` int(11) DEFAULT 0,
-  `dtultvenda` datetime DEFAULT NULL,
-  `dtcadastro` datetime DEFAULT NULL,
+  `codfor` int(11) DEFAULT NULL,
+  `indlucro` decimal(11,2) DEFAULT NULL,
+  `prevenda1` decimal(11,2) DEFAULT NULL,
+  `prevenda2` decimal(11,2) DEFAULT 0.00,
+  `prevenda3` decimal(11,2) DEFAULT 0.00,
+  `prevenda4` decimal(11,2) DEFAULT 0.00,
+  `prevenda5` decimal(11,2) DEFAULT 0.00,
+  `dtultvenda` date DEFAULT NULL,
+  `dtcadastro` date DEFAULT NULL,
   `Ativo` tinyint(1) DEFAULT NULL,
   `PRD_CFO` varchar(13) DEFAULT NULL,
   `PRD_IPI` double DEFAULT NULL,
@@ -743,11 +743,11 @@ CREATE TABLE `tb_produtos` (
   `PRD_DCM` double DEFAULT NULL,
   `PRD_ICM` double DEFAULT NULL,
   `PRD_DCP` double DEFAULT NULL,
-  `Precocusto` double DEFAULT NULL,
+  `Precocusto` decimal(11,2) DEFAULT NULL,
   `PRD_TPP` varchar(1) DEFAULT NULL,
   `operador` varchar(10) DEFAULT NULL,
   `datatual` datetime DEFAULT NULL,
-  `dtultcomp` datetime DEFAULT NULL,
+  `dtultcomp` date DEFAULT NULL,
   `codigo_m` int(11) DEFAULT 0
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
 
@@ -756,17 +756,17 @@ CREATE TABLE `tb_produtos` (
 --
 
 INSERT INTO `tb_produtos` (`id`, `codbar`, `codgrupo`, `descricao`, `descresu`, `estinicial`, `estatual`, `minimo`, `unidade`, `codfor`, `indlucro`, `prevenda1`, `prevenda2`, `prevenda3`, `prevenda4`, `prevenda5`, `dtultvenda`, `dtcadastro`, `Ativo`, `PRD_CFO`, `PRD_IPI`, `PRD_SIT`, `PRD_CLF`, `PRD_QTU`, `PRD_DCA`, `PRD_VLA`, `PRD_DCM`, `PRD_ICM`, `PRD_DCP`, `Precocusto`, `PRD_TPP`, `operador`, `datatual`, `dtultcomp`, `codigo_m`) VALUES
-(1, ' ', 1, 'PENTE DE MEMORIA 256 MB', 'ALICATE', NULL, -2, 0, 'PC', 14, 163, 5, 5, 5, 5, 5, '2004-08-16 00:00:00', '2002-04-24 00:00:00', 0, NULL, 0, NULL, NULL, 0, 0, 0, 0, 18, 0, 1.9, 'A', 'Master', '2008-01-21 00:00:00', NULL, 1),
-(2, ' ', 4, 'PLACA DE VIDEO DE 486 ', 'ARAME GALV. 10', NULL, 100, 500, 'KG', 2, 41, 4.23, 4, 4, 4, 4, '2004-08-18 00:00:00', '2002-04-26 00:00:00', 0, NULL, 0, NULL, NULL, 0, 0, 0, 0, 18, 0, 3.18, 'A', 'Master', '2008-01-21 00:00:00', NULL, 1),
-(3, ' ', 4, 'PLACA MSI 256 MB', 'ARAME GALV.18', NULL, 0, 0, 'KG', 2, 55, 6.2, 6, 6, 6, 6, '2004-02-27 00:00:00', '2002-04-26 00:00:00', 0, NULL, 0, NULL, NULL, 0, 0, 0, 0, 18, 0, 4.76, 'A', 'Master', '2008-01-21 00:00:00', NULL, 1),
-(14, NULL, 1, 'CHAVE DE FENDA PEQUENA', 'CH FENDA PEQUENA', NULL, 100, NULL, 'UN', 14, 55, 0, 0, 0, 0, 0, '2008-01-21 00:00:00', '2002-04-26 00:00:00', 1, NULL, 0, NULL, NULL, 0, 0, 0, 0, 18, 0, 5, 'A', NULL, NULL, NULL, 1),
-(15, ' ', 1, 'CHAVE DE FENDA GRANDE', 'CH FENDA GRANDE', NULL, 0, 0, 'UN', 14, 100, 3, 3, 3, 3, 3, '2002-10-16 00:00:00', '2002-04-26 00:00:00', 0, NULL, 0, NULL, NULL, 0, 0, 0, 0, 18, 0, 1.49, 'A', 'Master', '2008-01-21 00:00:00', NULL, 1),
-(16, ' ', 1, 'CHAVE PHILIPS', 'CHAVE PHILIPS', NULL, 0, 0, 'UN', 14, 0, 1.5, 2, 2, 2, 2, '2002-10-16 00:00:00', '2002-04-26 00:00:00', 0, NULL, 0, NULL, NULL, 0, 0, 0, 0, 18, 0, 0.69, 'A', 'Master', '2008-01-21 00:00:00', NULL, 1),
-(193, NULL, 5, 'FRETE', 'FRETE', NULL, 0, NULL, 'UN', 0, 0, 0, 0, 0, 0, 0, NULL, '2002-05-27 00:00:00', 1, NULL, 0, NULL, NULL, 0, 0, 0, 0, 0, 0, 0, 'A', NULL, NULL, NULL, 1),
-(463, NULL, 6, 'MASCARA RESP DESC KSN S/VALV', 'MASCARA RESP DES', NULL, 0, NULL, 'UN', 187, 138, 3, 3, 3, 3, 3, '2004-03-25 00:00:00', '2003-09-01 00:00:00', 1, NULL, 0, NULL, NULL, 0, 0, 0, 0, 0, 0, 1.19, 'A', NULL, NULL, NULL, 1),
-(464, NULL, 6, 'PROTETOR AURICULAR PVC USE PLUG', 'PROTETOR USEPLUG', NULL, 0, NULL, 'UN', 187, 37, 1.5, 2, 2, 2, 2, '2003-09-01 00:00:00', '2003-09-01 00:00:00', 1, NULL, 0, NULL, NULL, 0, 0, 0, 0, 0, NULL, 0.56, 'A', NULL, NULL, NULL, 1),
-(465, NULL, 6, 'PROTETOR AURICULAR C/HASTE PLAST.PLUS', 'PROTETOR C/HASTE', NULL, 0, NULL, 'UN', 187, 134, 14, 14, 14, 14, 14, '2003-09-01 00:00:00', '2003-09-01 00:00:00', 1, NULL, 0, NULL, NULL, 0, 0, 0, 0, 0, NULL, 6.89, 'A', NULL, NULL, NULL, 1),
-(469, NULL, 2, 'BOTINA ELATICO VQ', 'BOTINA ELAST.VQ', NULL, 0, NULL, 'UN', 4, 59, 35, 35, 35, 35, 35, '2004-03-25 00:00:00', '2003-09-30 00:00:00', 1, NULL, 0, NULL, NULL, 0, 0, 0, 0, 0, 0, 23.2, 'A', NULL, NULL, NULL, 1);
+(1, ' ', 1, 'PENTE DE MEMORIA 256 MB', 'ALICATE', NULL, -2, 0, 'PC', 14, 163.00, 5.00, 5.00, 5.00, 5.00, 5.00, '2004-08-16', '2002-04-24', 0, NULL, 0, NULL, NULL, 0, 0, 0, 0, 18, 0, 1.90, 'A', 'Master', '2008-01-21 00:00:00', NULL, 1),
+(2, ' ', 4, 'PLACA DE VIDEO DE 486 ', 'ARAME GALV. 10', NULL, 100, 500, 'KG', 2, 41.00, 4.23, 4.00, 4.00, 4.00, 4.00, '2004-08-18', '2002-04-26', 0, NULL, 0, NULL, NULL, 0, 0, 0, 0, 18, 0, 3.18, 'A', 'Master', '2008-01-21 00:00:00', NULL, 1),
+(3, ' ', 4, 'PLACA MSI 256 MB', 'ARAME GALV.18', NULL, 0, 0, 'KG', 2, 55.00, 6.20, 6.00, 6.00, 6.00, 6.00, '2004-02-27', '2002-04-26', 0, NULL, 0, NULL, NULL, 0, 0, 0, 0, 18, 0, 4.76, 'A', 'Master', '2008-01-21 00:00:00', NULL, 1),
+(14, NULL, 1, 'CHAVE DE FENDA PEQUENA', 'CH FENDA PEQUENA', NULL, 100, NULL, 'UN', 14, 55.00, 0.00, 0.00, 0.00, 0.00, 0.00, '2008-01-21', '2002-04-26', 1, NULL, 0, NULL, NULL, 0, 0, 0, 0, 18, 0, 5.00, 'A', NULL, NULL, NULL, 1),
+(15, ' ', 1, 'CHAVE DE FENDA GRANDE', 'CH FENDA GRANDE', NULL, 0, 0, 'UN', 14, 100.00, 3.00, 3.00, 3.00, 3.00, 3.00, '2002-10-16', '2002-04-26', 0, NULL, 0, NULL, NULL, 0, 0, 0, 0, 18, 0, 1.49, 'A', 'Master', '2008-01-21 00:00:00', NULL, 1),
+(16, ' ', 1, 'CHAVE PHILIPS', 'CHAVE PHILIPS', NULL, 0, 0, 'UN', 14, 0.00, 1.50, 2.00, 2.00, 2.00, 2.00, '2002-10-16', '2002-04-26', 0, NULL, 0, NULL, NULL, 0, 0, 0, 0, 18, 0, 0.69, 'A', 'Master', '2008-01-21 00:00:00', NULL, 1),
+(193, NULL, 5, 'FRETE', 'FRETE', NULL, 0, NULL, 'UN', 0, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, NULL, '2002-05-27', 1, NULL, 0, NULL, NULL, 0, 0, 0, 0, 0, 0, 0.00, 'A', NULL, NULL, NULL, 1),
+(463, NULL, 6, 'MASCARA RESP DESC KSN S/VALV', 'MASCARA RESP DES', NULL, 0, NULL, 'UN', 187, 138.00, 3.00, 3.00, 3.00, 3.00, 3.00, '2004-03-25', '2003-09-01', 1, NULL, 0, NULL, NULL, 0, 0, 0, 0, 0, 0, 1.19, 'A', NULL, NULL, NULL, 1),
+(464, NULL, 6, 'PROTETOR AURICULAR PVC USE PLUG', 'PROTETOR USEPLUG', NULL, 0, NULL, 'UN', 187, 37.00, 1.50, 2.00, 2.00, 2.00, 2.00, '2003-09-01', '2003-09-01', 1, NULL, 0, NULL, NULL, 0, 0, 0, 0, 0, NULL, 0.56, 'A', NULL, NULL, NULL, 1),
+(465, NULL, 6, 'PROTETOR AURICULAR C/HASTE PLAST.PLUS', 'PROTETOR C/HASTE', NULL, 0, NULL, 'UN', 187, 134.00, 14.00, 14.00, 14.00, 14.00, 14.00, '2003-09-01', '2003-09-01', 1, NULL, 0, NULL, NULL, 0, 0, 0, 0, 0, NULL, 6.89, 'A', NULL, NULL, NULL, 1),
+(469, '1234567890123', 2, 'BOTINA ELATICO VQue é mole', 'BOTINA ELAST.VQ', 1, 0, 0, '', 4, 59.00, 35.50, 36.00, 35.00, 35.00, 35.00, '2004-03-25', '2003-09-30', 1, NULL, 0, NULL, NULL, 0, 0, 0, 0, 0, 0, 25.00, 'A', NULL, NULL, NULL, 1);
 
 -- --------------------------------------------------------
 

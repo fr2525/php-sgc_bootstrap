@@ -26,7 +26,6 @@ $str_sql = "update tb_clientes SET cpf_cnpj = '$cpf_cnpj',nome ='$nome',endereco
 
 $queryUpdate = $link->query($str_sql);
 
-
 $affected_rows = mysqli_affected_rows($link);
 
 if ($affected_rows == -1) {

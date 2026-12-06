@@ -56,6 +56,12 @@ document.addEventListener('keydown', function (event) {
   $("#celular").mask("(00) 00000-0000");
 </script>
 <!-- Mascara nos campos - Fim --> 
+<script>
+.tabela-centralizada {
+  width: 80%; /* precisa ser menor que 100% para sobrar espaço */
+  margin: 0 auto;
+}
+</script>
 
 </body>
 

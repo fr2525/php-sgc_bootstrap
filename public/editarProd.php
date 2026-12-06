@@ -262,9 +262,9 @@ endwhile;
 
             </div>
 
-            <div class="row mb-4">
+            <div class="row mb-4 col-12">
                 <!-- Fornecedor -->
-                <div class="col-6 text-center">
+                <div class="tabela-centralizada col-6">
                     <table class="table table-striped">
                         <thead>
                             <tr>
