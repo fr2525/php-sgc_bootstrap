@@ -25,8 +25,6 @@ $_SESSION['cep'] = $cep;
 $_SESSION['email'] = $email;
 $_SESSION['telefone'] = $telefone;
 $_SESSION['celular'] = $celular;
-
-
 /*
 if(validaCPF($cpf) == false) :
     $_SESSION['msg'] = "<h5><p class='center red-text'>" . "CPF inválido" . "</p></h5>";
@@ -34,6 +32,8 @@ if(validaCPF($cpf) == false) :
     exit;
 endif;
 */
+
+
 if (filter_var($email, FILTER_VALIDATE_EMAIL) == false) {
     $_SESSION['msg'] = "<h5><p class='center red-text'>" . "e-mail é inválido." . "</p></h5>";
     header("Location: ../´public/novofor.php");

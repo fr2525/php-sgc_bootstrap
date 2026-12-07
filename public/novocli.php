@@ -1,10 +1,6 @@
 <?php session_start()  ?>
 <!DOCTYPE html>
-<!--
-To change this license header, choose License Headers in Project Properties.
-To change this template file, choose Tools | Templates
-and open the template in the editor.
--->
+
 <?php include_once('../includes/header.inc.php');
 include_once('../includes/menu.inc.php');
 
@@ -13,11 +9,16 @@ if (isset($_SESSION['cpf_cnpj'])) :
 else :
   $cpf_cnpj = "";
 endif;
-if (isset($_SESSION['nome'])) :
-  $nome = $_SESSION['nome'];
+if (isset($_SESSION['nomecli'])) :
+  $nomecli = $_SESSION['nomecli'];
 else :
-  $nome = "";
+  $nomecli = "";
 endif;
+
+echo "cpf_cnpj = " .$cpf_cnpj;
+echo "nomecli = " . $nomecli;
+exit();
+
 if (isset($_SESSION['endereco'])) :
   $endereco = $_SESSION['endereco'];
 else :
@@ -79,20 +80,21 @@ endif;
             ?>
     </div>
   </div>
-  <div class="container border"  style="background-color: #e0d9c0;">
+  <div class="container border" style="background-color: #e0d9c0;">
     <form action="../banco_de_dados/createcli.php" id="formCliente" method="post">
 
       <div class="row mb-4">
         <!-- Campo Nome -->
         <div class="col-6">
-          <label for="nome" class="form-label">Nome</label>
-          <input type="text" class="form-control" id="nome" placeholder="Seu nome">
+          <label for="nomecli" class="form-label">Nome</label>
+          <!-- <input type="text" class="form-control" id="nome" placeholder="Seu nome"> -->
+          <input type="text" class="form-control" name="nomecli" value="<?php echo $nomecli ?>" id="nomecli" maxlength="40" required autofocus>
         </div>
 
         <!-- Campo CPF  -->
         <div class="col-3">
-          <label for="cpf" class="form-label">CPF/CNPJ</label>
-          <input type="text" class="form-control" id="cpf" placeholder="CPF">
+          <label for="cpf_cnpj" class="form-label">CPF/CNPJ</label>
+          <input type="text" class="form-control" name="cpf_cnpj"  value="<?php echo $cpf_cnpj ?>" id="cpf_cnpj" maxlength="20" required>
         </div>
 
         <!-- Campo Celular -->

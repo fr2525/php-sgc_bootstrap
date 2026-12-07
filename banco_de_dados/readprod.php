@@ -48,6 +48,8 @@ while ($registros = $querySelect->fetch_assoc()):
     echo "</tr>";
 endwhile;
 
+$_SESSION = []; // Limpa todas as variáveis da sessão
+
 include_once 'paginacao.php';
 
  ?>   

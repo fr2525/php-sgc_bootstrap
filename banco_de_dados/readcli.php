@@ -42,5 +42,9 @@ while($registros = $querySelect->fetch_assoc()) {
         echo "</td>";
         echo "</tr>";
 }
+
+
+$_SESSION = []; // Limpa todas as variáveis da sessão
+
 include_once 'paginacao.php';
 ?>

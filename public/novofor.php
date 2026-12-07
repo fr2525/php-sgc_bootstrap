@@ -83,19 +83,17 @@ endif;
         <!-- Campo Nome -->
         <div class="col-6">
           <label for="nome" class="form-label">Nome</label>
-          <input type="text" class="form-control" id="nome" placeholder="Seu nome">
+          <input type="text" class="form-control" name="nome"  id="nome" value="<?php echo $nome ?>">
         </div>
-
         <!-- Campo CPF  -->
         <div class="col-3">
-          <label for="cpf" class="form-label">CPF/CNPJ</label>
-          <input type="text" class="form-control" id="cpf" placeholder="CPF">
+          <label for="cpf_cnpj" class="form-label">CPF/CNPJ</label>
+          <input type="text" class="form-control" name= "cpf_cnpj" id="cpf_cnpj" value="<?php echo $cpf_cnpj ?>">
         </div>
-
         <!-- Campo Celular -->
         <div class="col-3">
           <label for="celular" class="form-label">Celular</label>
-          <input type="text" class="form-control" id="celular" placeholder="Celular">
+          <input type="text" class="form-control" name="celular" id="celular" value="<?php echo $celular ?>">
         </div>
       </div>
 
@@ -103,13 +101,13 @@ endif;
         <!-- Campo Endereço -->
         <div class="col-9">
           <label for="endereco" class="form-label">Endereço</label>
-          <input type="text" class="form-control" id="endereco" placeholder="Seu endereço">
+          <input type="text" class="form-control" name="endereco" id="endereco" value="<?php echo $endereco ?>">
         </div>
 
         <!-- Campo Número  -->
         <div class="col-3">
           <label for="numero" class="form-label">No.</label>
-          <input type="text" class="form-control" id="numero" placeholder="No.">
+          <input type="text" class="form-control" name="numero" id="numero" value="<?php echo $numero ?>">
         </div>
       </div>
 
@@ -118,28 +116,28 @@ endif;
         <!-- Campo complemento -->
         <div class="col-3">
           <label for="complemento" class="form-label">Complemento</label>
-          <input type="text" class="form-control" id="complemento" placeholder="Complemento">
+          <input type="text" class="form-control" name="complemento" id="complemento" value="<?php echo $complemento ?>">
         </div>
         <!-- Campo bairro -->
         <div class="col-3">
           <label for="bairro" class="form-label">Bairro</label>
-          <input type="text" class="form-control" id="bairro" placeholder="Bairro">
+          <input type="text" class="form-control" name="bairro" id="bairro" value="<?php echo $bairro ?>">
         </div>
 
         <!-- Campo Cidade  -->
         <div class="col-3">
           <label for="cidade" class="form-label">Cidade</label>
-          <input type="text" class="form-control" id="cidade" placeholder="Cidade">
+          <input type="text" class="form-control" name="cidade" id="cidade" value="<?php echo $cidade ?>">
         </div>
         <!-- Campo Estado  -->
         <div class="col-1">
           <label for="estado" class="form-label">Estado</label>
-          <input type="text" class="form-control" id="estado" placeholder="UF">
+          <input type="text" class="form-control" name="estado" id="estado" value="<?php echo $estado ?>">
         </div>
         <!-- Campo Cep  -->
         <div class="col-2">
           <label for="cep" class="form-label">Cep</label>
-          <input type="text" class="form-control" id="cep" placeholder="CEP">
+          <input type="text" class="form-control" name="cep" id="cep" value="<?php echo $cep ?>">
         </div>
 
       </div>
@@ -148,7 +146,7 @@ endif;
         <!-- Campo Email ocupando 8 colunas -->
         <div class="col-8">
           <label for="email" class="form-label">Email</label>
-          <input type="email" class="form-control" id="email" placeholder="nome@exemplo.com">
+          <input type="email" class="form-control" name="email" id="email" value="<?php echo $email ?>">
         </div>
 
       </div>
