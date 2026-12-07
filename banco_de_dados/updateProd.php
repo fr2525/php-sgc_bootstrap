@@ -19,7 +19,7 @@ $prevenda2 =  str_replace(',', '.', filter_input(INPUT_POST, 'prevenda2', FILTER
 $prevenda3 = str_replace(',', '.', filter_input(INPUT_POST, 'prevenda3', FILTER_SANITIZE_SPECIAL_CHARS));
 $prevenda4 = str_replace(',', '.', filter_input(INPUT_POST, 'prevenda4', FILTER_SANITIZE_SPECIAL_CHARS));
 $dtultvenda = date("Y-m-d",strtotime(str_replace('/','-',filter_input(INPUT_POST, 'dtultvenda', FILTER_SANITIZE_SPECIAL_CHARS))));
-$celular = preg_replace('/\D/', '', filter_input(INPUT_POST, 'celular', FILTER_SANITIZE_SPECIAL_CHARS));
+
 
 $str_sql = "update tb_produtos SET descricao = '$descricao',codbar ='$codbar'
                 ,estinicial = '$estinicial', estatual = '$estatual',minimo = '$minimo'
