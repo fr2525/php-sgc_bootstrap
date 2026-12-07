@@ -14,9 +14,6 @@ $str_sql = "select a.id,a.descricao as descricao,a.codbar,a.codgrupo, b.descrica
                             from tb_produtos a, tb_grupos b 
                             where a.id='$id' and a.codgrupo = b.id;";
 
-//echo "str_sql " . $str_sql;
-//exit();
-
 $querySelect = $link->query($str_sql);
 
 if ($querySelect->num_rows == 0) {

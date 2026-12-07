@@ -28,7 +28,6 @@ $_SESSION['cep'] = $cep;
 $_SESSION['email'] = $email;            
 $_SESSION['celular'] = $celular;
 
-
 /*
 if(validaCPF($cpf_cnpj) == false) :
     $_SESSION['msg'] = "<h5><p class='center red-text'>" . "CPF inválido" . "</p></h5>";
@@ -36,11 +35,16 @@ if(validaCPF($cpf_cnpj) == false) :
     exit;
 endif;
 */
+if ($nome == "") {
+    $_SESSION['msg'] = "<h5><p class='center red-text'>" . "Favor entrar com um nome." . "</p></h5>";
+    header("Location: ../public/novocli.php");
+    //exit;
+}
 
 if (filter_var($email, FILTER_VALIDATE_EMAIL) == false) {
     $_SESSION['msg'] = "<h5><p class='center red-text'>" . "e-mail é inválido." . "</p></h5>";
     header("Location: ../public/novocli.php");
-    exit;
+    //exit;
 }
 
 /*
@@ -50,13 +54,7 @@ if(validaCelular($celular) == false) :
     exit;
 endif;
 */
-
-
 $querySelect = $link->query("SELECT cpf_cnpj from tb_clientes where cpf_cnpj = '$cpf_cnpj'");
-
-echo "Passou pelo check do cpf";
-exit();
-
 
 $affected_rows = mysqli_affected_rows($link);
 
@@ -68,14 +66,9 @@ else :
     $str_sql = "insert into tb_clientes (cpf_cnpj,nome,endereco,numero,complemento,bairro,cidade,estado,cep,email,celular) 
                                  values ( $cpf_cnpj,'$nome','$endereco','$numero','$complemento'
                                  ,'$bairro','$cidade','$estado','$cep', '$email','$celular')";
-    
-    echo "str_sql = " . $str_sql;
-    exit();
 
     $queryInsert = $link->query($str_sql);
     $affected_rows = mysqli_affected_rows($link);
-
-
 
     if ($affected_rows > 0) :
         session_unset();

@@ -32,12 +32,16 @@ if(validaCPF($cpf) == false) :
     exit;
 endif;
 */
-
+if ($nome == "") {
+    $_SESSION['msg'] = "<h5><p class='center red-text'>" . "Favor entrar com um nome." . "</p></h5>";
+    header("Location: ../public/novofor.php");
+    //exit;
+}
 
 if (filter_var($email, FILTER_VALIDATE_EMAIL) == false) {
     $_SESSION['msg'] = "<h5><p class='center red-text'>" . "e-mail é inválido." . "</p></h5>";
     header("Location: ../´public/novofor.php");
-    exit;
+ //   exit;
 }
 /*
 if(validaCelular($celular) == false) :
@@ -46,7 +50,6 @@ if(validaCelular($celular) == false) :
     exit;
 endif;
 */
-
 $querySelect = $link->query("SELECT cpf_cnpj from tb_fornecedores where cpf_cnpj = '$cpf_cnpj'");
 
 $affected_rows = mysqli_affected_rows($link);

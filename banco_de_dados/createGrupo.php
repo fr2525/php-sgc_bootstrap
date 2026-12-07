@@ -11,7 +11,6 @@ $_SESSION['descricao'] = $descricao;
 $_SESSION['indlucro1'] = $indlucro1;
 $_SESSION['indlucro2'] = $indlucro1;
 
-
 /*
 if(validaCPF($cpf) == false) :
     $_SESSION['msg'] = "<h5><p class='center red-text'>" . "CPF inválido" . "</p></h5>";
