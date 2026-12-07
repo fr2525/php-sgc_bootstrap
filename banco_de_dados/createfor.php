@@ -11,7 +11,7 @@ $cidade   = filter_input(INPUT_POST, 'cidade', FILTER_VALIDATE_EMAIL);
 $estado  = filter_input(INPUT_POST, 'estado', FILTER_SANITIZE_SPECIAL_CHARS);
 $cep    = filter_input(INPUT_POST, 'cep', FILTER_SANITIZE_SPECIAL_CHARS);
 $email   = filter_input(INPUT_POST, 'email', FILTER_VALIDATE_EMAIL);
-$telefone  = filter_input(INPUT_POST, 'telefone', FILTER_SANITIZE_SPECIAL_CHARS);
+$telefone  = preg_replace('/\D/', '',filter_input(INPUT_POST, 'telefone', FILTER_SANITIZE_SPECIAL_CHARS));
 $celular  = preg_replace('/\D/', '', filter_input(INPUT_POST, 'celular', FILTER_SANITIZE_SPECIAL_CHARS));
 
 $_SESSION['cpf_cnpj'] = $cpf_cnpj;

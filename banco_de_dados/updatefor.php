@@ -2,7 +2,6 @@
 session_start();
 include_once 'conexao.php';
 
-
 $id = $_SESSION['id'];
 
 $cpf_cnpj  = preg_replace('/\D/', '', filter_input(INPUT_POST, 'cpf_cnpj', FILTER_SANITIZE_SPECIAL_CHARS));
