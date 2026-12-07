@@ -12,7 +12,7 @@ $inicio     = ($quantidade * $pagina) - $quantidade;
 $sqlTotal   = "SELECT id FROM tb_unidades";
 
 //Monta o SQL com LIMIT para exibição dos dados  
-$strsql = "select id, uni_cod,uni_desc ,uni_qtd from tb_unidades order by uni_cod LIMIT $inicio, $quantidade";
+$strsql = "select id, uni_cod,uni_desc,uni_qtd from tb_unidades order by uni_cod LIMIT $inicio, $quantidade";
 $querySelect = $link->query($strsql);
 
 while ($registros = $querySelect->fetch_assoc()):
