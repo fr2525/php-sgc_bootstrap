@@ -40,7 +40,7 @@ if ($nome == "") {
 
 if (filter_var($email, FILTER_VALIDATE_EMAIL) == false) {
     $_SESSION['msg'] = "<h5><p class='center red-text'>" . "e-mail é inválido." . "</p></h5>";
-    header("Location: ../´public/novofor.php");
+    header("Location: ../public/novofor.php");
  //   exit;
 }
 /*
@@ -56,7 +56,7 @@ $affected_rows = mysqli_affected_rows($link);
 
 if ($affected_rows > 0 ):
     $_SESSION['msg'] = "<h5><p class='center red-text'>" . "Fornecedor já cadastrado com esse CPF/CNPJ" . "</p></h5>";
-    header("Location: ../novofor.php");
+    header("Location: ../public/novofor.php");
 else :
     //$affected_rows = 0;
     $str_sql = "insert into tb_fornecedores (cpf_cnpj,nome,endereco,bairro,cidade,estado,cep,email,telefone,celular) 

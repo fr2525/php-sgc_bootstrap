@@ -61,15 +61,12 @@ else :
                                  ,$minimo,'$unidade',$precocusto,$indlucro
                                  ,$prevenda1,$prevenda2,$prevenda3,$prevenda4
                                  ,'$dtultvenda')";
-    
-echo "sql = " . $str_sql;
-exit();
 
     $queryInsert = $link->query($str_sql);
     $affected_rows = mysqli_affected_rows($link);
     if ($affected_rows > 0) :
         $_SESSION['msg'] = "<h5><p class='center green-text'>" . "Cadastro efetuado com sucesso" . "</p></h5>";
-        header("Location:../public/lista_produtos.php");
+        header("Location:../public/novoprod.php");
         session_unset();
     endif;
 endif;

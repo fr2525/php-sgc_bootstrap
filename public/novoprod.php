@@ -87,7 +87,7 @@ endif;
 if (isset($_SESSION['ativo'])):
   $ativo = $_SESSION['ativo'];
 else:
-  $ativo = "S";
+  $ativo = "1";
 endif;
 
 ?>
