@@ -36,7 +36,7 @@ endif;
 */
 if (filter_var($email, FILTER_VALIDATE_EMAIL) == false) {
     $_SESSION['msg'] = "<h5><p class='center red-text'>" . "e-mail é inválido." . "</p></h5>";
-    header("Location: ../novofor.php");
+    header("Location: ../´public/novofor.php");
     exit;
 }
 /*

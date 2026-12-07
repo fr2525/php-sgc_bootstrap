@@ -15,7 +15,6 @@ $cep    = filter_input(INPUT_POST, 'cep', FILTER_SANITIZE_SPECIAL_CHARS);
 $email   = filter_input(INPUT_POST, 'email', FILTER_VALIDATE_EMAIL);
 $celular  = preg_replace('/\D/', '', filter_input(INPUT_POST, 'celular', FILTER_SANITIZE_SPECIAL_CHARS));
 
-
 $_SESSION['cpf_cnpj'] = $cpf_cnpj;
 
 $_SESSION['nome'] = $nome;
@@ -28,6 +27,7 @@ $_SESSION['estado'] = $estado;
 $_SESSION['cep'] = $cep;
 $_SESSION['email'] = $email;            
 $_SESSION['celular'] = $celular;
+
 
 /*
 if(validaCPF($cpf_cnpj) == false) :
@@ -51,7 +51,12 @@ if(validaCelular($celular) == false) :
 endif;
 */
 
+
 $querySelect = $link->query("SELECT cpf_cnpj from tb_clientes where cpf_cnpj = '$cpf_cnpj'");
+
+echo "Passou pelo check do cpf";
+exit();
+
 
 $affected_rows = mysqli_affected_rows($link);
 
@@ -64,8 +69,14 @@ else :
                                  values ( $cpf_cnpj,'$nome','$endereco','$numero','$complemento'
                                  ,'$bairro','$cidade','$estado','$cep', '$email','$celular')";
     
+    echo "str_sql = " . $str_sql;
+    exit();
+
     $queryInsert = $link->query($str_sql);
     $affected_rows = mysqli_affected_rows($link);
+
+
+
     if ($affected_rows > 0) :
         session_unset();
         $_SESSION['msg'] = "<h5><p class='center green-text'>" . "Cadastro efetuado com sucesso" . "</p></h5>";

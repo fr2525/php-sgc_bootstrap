@@ -28,6 +28,12 @@ if (isset($_SESSION['indlucro2'])) {
         <!-- Conteúdo do lado esquerdo (um texto, por exemplo) -->
         <div>
             <span class="fw-bold">Novo Grupo de produto</span>
+            <?php
+            if (isset($_SESSION['msg'])):
+                echo $_SESSION['msg'];
+                session_unset();
+            endif;
+            ?>
         </div>
     </div>
     <div class="container border" style="background-color: #e0d9c0;">

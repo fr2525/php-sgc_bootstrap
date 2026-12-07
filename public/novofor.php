@@ -67,6 +67,12 @@ endif;
     <!-- Conteúdo do lado esquerdo (um texto, por exemplo) -->
     <div>
       <span class="fw-bold">Novo Fornecedor</span>
+      <?php
+            if (isset($_SESSION['msg'])):
+                echo $_SESSION['msg'];
+                session_unset();
+            endif;
+            ?>
     </div>
   </div>
   
