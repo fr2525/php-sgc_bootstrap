@@ -10,7 +10,7 @@ include_once '../banco_de_dados/conexao.php';
 ?>
 
 <div class="row container">
-
+    <div class="container border" style="background-color: #e0d9c0;"></div>
     <h1>Tela de Venda</h1>
 
     <div class="topo">
@@ -40,8 +40,9 @@ include_once '../banco_de_dados/conexao.php';
         <button type="button" onclick="finalizarVenda()">Finalizar Venda</button>
     </div>
 </div>
+</div>
 
-<?php include_once('../includes/footer.inc.php');  ?>
+<?php include_once('../includes/footer.inc.php'); ?>
 
 <script>
     let carrinho = [];
