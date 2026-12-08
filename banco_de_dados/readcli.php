@@ -34,7 +34,7 @@ while($registros = $querySelect->fetch_assoc()) {
         echo "<td>$celular</td>";
 
         echo "<td style='text-align: center'><a href='editarCli.php?id=$id'><i class='material-icons'>edit</i></td>";
-        echo "<td style='text-align: center'><a href='../banco_de_dados/deletecli.php?id=";
+        echo "<td style='text-align: center'><a href='../banco_de_dados/delete.php?id=";
         echo $id . "&tabela=tb_clientes&retorno=lista_clientes.php' ";
         echo ' OnClick=" javascript:return confirm(\'Deseja mesmo excluir o cliente:\n ' . $nome . ' ?\');">';
         echo "<i class='material-icons'>delete</i>";

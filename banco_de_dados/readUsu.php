@@ -25,7 +25,7 @@ while ($registros = $querySelect->fetch_assoc()):
   
   
     echo "<td><a href='editarUsu.php?id=$id'><i class='material-icons'>edit</i></td>";
-    echo "<td><a href='../banco_de_dados/deleteusu.php?id=";
+    echo "<td><a href='../banco_de_dados/delete.php?id=";
     echo $id."&tabela=tb_usuarios&retorno=admin.php' " ;
     echo ' OnClick="javascript:return confirm(\'Deseja mesmo excluir o usuário:\n '.$nome . ' ?\');">';
     echo "<i class='material-icons'>delete</i>";

@@ -30,7 +30,7 @@ while ($registros = $querySelect->fetch_assoc()):
     echo "<td style='text-align: right'><a href='editarGrupo.php?id=$id'><i class='material-icons'>edit</i></td>";
     //echo "<td><a href='banco_de_dados/deleteCli.php?id=$id'><i class='material-icons'>delete</i></td>";
 
-    echo "<td style='text-align: center'><a href='../banco_de_dados/deletegrupo.php?id=";
+    echo "<td style='text-align: center'><a href='../banco_de_dados/delete.php?id=";
     echo $id."&tabela=tb_grupos&retorno=lista_grupos.php' " ;
     echo ' OnClick="javascript:return confirm(\'Deseja mesmo excluir o grupo \n marca: '.$descricao . ' ?\');">';
     echo "<i class='material-icons'>delete</i>";

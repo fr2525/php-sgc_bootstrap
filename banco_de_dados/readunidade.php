@@ -29,15 +29,14 @@ while ($registros = $querySelect->fetch_assoc()):
 
     echo "<td style='text-align: right'><a href='editarUnidade.php?id=$id'><i class='material-icons'>edit</i></td>";
     
-    echo "<td style='text-align: center'><a href='../banco_de_dados/deleteunidade.php?id=";
-    echo $id."&tabela=tb_grupos&retorno=lista_unidades.php' " ;
+    echo "<td style='text-align: center'><a href='../banco_de_dados/delete.php?id=";
+    echo $id."&tabela=tb_unidades&retorno=lista_unidades.php' " ;
     echo ' OnClick="javascript:return confirm(\'Deseja mesmo excluir a unidade \n: '.$uni_desc . ' ?\');">';
     echo "<i class='material-icons'>delete</i>";
    
     // echo " Excluir </a>";
 
 	echo  "</td></tr>";
-
 
     echo "</tr>";
 endwhile;
