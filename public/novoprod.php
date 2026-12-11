@@ -125,7 +125,7 @@ endif;
           <select name="uni_cod[]" id="unidade" class="form-select">
             <!-- <option disabled> Clique para escolher </option>  -->
             <?php
-            $querySelect = $link->query("select uni_cod, uni_desc from tb_uni ");
+            $querySelect = $link->query("select uni_cod, uni_desc from tb_unidades ");
             while ($registros = $querySelect->fetch_assoc()):
               $id_uni = $registros['uni_cod'];
               $desc = $registros['uni_desc'];
