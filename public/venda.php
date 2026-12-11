@@ -10,37 +10,43 @@ include_once '../banco_de_dados/conexao.php';
 ?>
 
 <div class="row container">
-    <div class="container border" style="background-color: #e0d9c0;"></div>
-    <h1>Tela de Venda</h1>
+    <div class="d-flex justify-content-between align-items-center bg-light p-3 mb-4">
+        <div>
+            <span class="fw-bold text-center">Vendas</span>
+            <?php
+            if (isset($_SESSION['msg'])):
+                echo $_SESSION['msg'];
+                session_unset();
+            endif;
+            ?>
+        </div>
+</div>
+        <div class="topo">
+            <input type="text" id="codigo" placeholder="Bipe ou digite o código de barras e aperte Enter" autofocus
+                autocomplete="off">
+            <button type="button" onclick="buscarProduto()">Adicionar</button>
+        </div>
 
-    <div class="topo">
-        <input type="text" id="codigo" placeholder="Bipe ou digite o código de barras e aperte Enter" autofocus
-            autocomplete="off">
-        <button type="button" onclick="buscarProduto()">Adicionar</button>
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Produto</th>
+                    <th>Preço unit.</th>
+                    <th>Qtd</th>
+                    <th>Subtotal</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody id="carrinho"></tbody>
+        </table>
+
+        <div class="rodape">
+            <div>Total: R$ <span id="total">0,00</span></div>
+            <button type="button" onclick="finalizarVenda()">Finalizar Venda</button>
+        </div>
     </div>
 
-    <div class="msg" id="msg"></div>
-
-    <table>
-        <thead>
-            <tr>
-                <th>Código</th>
-                <th>Produto</th>
-                <th>Preço unit.</th>
-                <th>Qtd</th>
-                <th>Subtotal</th>
-                <th>Ação</th>
-            </tr>
-        </thead>
-        <tbody id="carrinho"></tbody>
-    </table>
-
-    <div class="rodape">
-        <div>Total: R$ <span id="total">0,00</span></div>
-        <button type="button" onclick="finalizarVenda()">Finalizar Venda</button>
-    </div>
-</div>
-</div>
 
 <?php include_once('../includes/footer.inc.php'); ?>
 
