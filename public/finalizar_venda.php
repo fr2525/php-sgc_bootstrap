@@ -1,49 +1,43 @@
 <?php
-header('Content-Type: application/json; charset=utf-8');
+session_start();
+require '../banco_de_dados/conexao_pdo.php';
 
-$dados = json_decode(file_get_contents('php://input'), true);
-$itens = $dados['itens'] ?? [];
-
-if (empty($itens)) {
-    echo json_encode(['erro' => 'Carrinho vazio']);
+if (empty($_SESSION['carrinho'])) {
+    header("Location: venda.php");
     exit;
 }
-
-$pdo = new PDO('mysql:host=localhost;dbname=pdv_db;charset=utf-8', 'root', '', [
-    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
-]);
 
 try {
     $pdo->beginTransaction();
 
     $total = 0;
-    foreach ($itens as $item) {
-        $total += (float) $item['preco'] * (int) $item['qtd'];
+    foreach ($_SESSION['carrinho'] as $item) {
+        $total += $item['preco'] * $item['qtd'];
     }
 
-    $stmtVenda = $pdo->prepare('INSERT INTO vendas (total) VALUES (?)');
+    $stmtVenda = $pdo->prepare("INSERT INTO tb_vendas (valortotal) VALUES (?)");
     $stmtVenda->execute([$total]);
     $vendaId = $pdo->lastInsertId();
 
-    $stmtItem = $pdo->prepare('INSERT INTO itens_venda (venda_id, produto_id, quantidade, preco_unitario) VALUES (?, ?, ?, ?)');
-    $stmtEstoque = $pdo->prepare('UPDATE produtos SET estoque = estoque - ? WHERE id = ? AND estoque >= ?');
+    $stmtItem = $pdo->prepare(
+        "INSERT INTO tb_itemvenda (id_venda, codprod, qtdeA, precounit) VALUES (?, ?, ?, ?)"
+    );
+    $stmtEstoque = $pdo->prepare(
+        "UPDATE tb_produtos SET estatual = estatual - ? WHERE id = ? AND estatual >= ?"
+    );
 
-    foreach ($itens as $item) {
-        $qtd = (int) $item['qtd'];
-        $prodId = (int) $item['id'];
-        $preco = (float) $item['preco'];
-
-        $stmtEstoque->execute([$qtd, $prodId, $qtd]);
+    foreach ($_SESSION['carrinho'] as $item) {
+        $stmtEstoque->execute([$item['qtd'], $item['id'], $item['qtd']]);
         if ($stmtEstoque->rowCount() === 0) {
-            throw new Exception('Estoque insuficiente para: ' . $item['nome']);
+            throw new Exception("Estoque insuficiente para: " . $item['nome']);
         }
-
-        $stmtItem->execute([$vendaId, $prodId, $qtd, $preco]);
+        $stmtItem->execute([$vendaId, $item['id'], $item['qtd'], $item['preco']]);
     }
 
     $pdo->commit();
-    echo json_encode(['sucesso' => true, 'venda_id' => $vendaId, 'total' => $total]);
+    $_SESSION['carrinho'] = [];
+    echo "Venda #{$vendaId} concluída com sucesso!";
 } catch (Exception $e) {
     $pdo->rollBack();
-    echo json_encode(['erro' => $e->getMessage()]);
+    echo "Erro ao finalizar venda: " . htmlspecialchars($e->getMessage());
 }

@@ -1,154 +1,88 @@
-<!-- Comça aqui a tela de vendas com codigo de barra -->
-
-<?php session_start() ?>
-<!DOCTYPE html>
-
 <?php
-include_once('../includes/header.inc.php');
-include_once('../includes/menu.inc.php');
-include_once '../banco_de_dados/conexao.php';
+session_start();
+require '../banco_de_dados/conexao_pdo.php';
+
+$_SESSION['carrinho'] = $_SESSION['carrinho'] ?? [];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['acao'] ?? '') === 'adicionar') {
+    $produtoId = (int) ($_POST['produto_id'] ?? 0);
+    $qtd = max(1, (int) ($_POST['quantidade'] ?? 1));
+
+    $stmt = $pdo->prepare("SELECT id, descricao, prevenda1, estatual FROM tb_produtos WHERE id = ?");
+    $stmt->execute([$produtoId]);
+    $prod = $stmt->fetch();
+
+    if ($prod && $prod['estatual'] >= $qtd) {
+        $atual = $_SESSION['carrinho'][$produtoId]['qtd'] ?? 0;
+        if ($atual + $qtd <= $prod['estatual']) {
+            $_SESSION['carrinho'][$produtoId] = [
+                'id' => $prod['id'],
+                'nome' => $prod['descricao'],
+                'preco' => (float) $prod['prevenda1'],
+                'qtd' => $atual + $qtd
+            ];
+        }
+    }
+    header("Location: venda.php");
+    exit;
+}
+
+$produtos = $pdo->query("SELECT id, descricao, prevenda1, estatual FROM tb_produtos WHERE estatual > 0 ORDER BY descricao")->fetchAll();
+$total = 0;
 ?>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Tela de Vendas</title>
+</head>
+<body>
+    <h1>Nova Venda</h1>
 
-<div class="row container">
-    <div class="d-flex justify-content-between align-items-center bg-light p-3 mb-4">
-        <div>
-            <span class="fw-bold text-center">Vendas</span>
-            <?php
-            if (isset($_SESSION['msg'])):
-                echo $_SESSION['msg'];
-                session_unset();
-            endif;
-            ?>
-        </div>
-</div>
-        <div class="topo">
-            <input type="text" id="codigo" placeholder="Bipe ou digite o código de barras e aperte Enter" autofocus
-                autocomplete="off">
-            <button type="button" onclick="buscarProduto()">Adicionar</button>
-        </div>
+    <form method="POST">
+        <input type="hidden" name="acao" value="adicionar">
+        <label>Produto:</label>
+        <select name="produto_id" required>
+            <?php foreach ($produtos as $p): ?>
+                <option value="<?= $p['id'] ?>">
+                    <?= htmlspecialchars($p['descricao']) ?> - R$ <?= number_format($p['prevenda1'], 2, ',', '.') ?> (Est: <?= $p['estatual'] ?>)
+                </option>
+            <?php endforeach; ?>
+        </select>
 
-        <table>
-            <thead>
+        <label>Qtd:</label>
+        <input type="number" name="quantidade" value="1" min="1" required>
+        <button type="submit">Incluir</button>
+    </form>
+
+    <table border="1" cellpadding="6" style="margin-top: 16px;">
+        <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Qtd</th>
+                <th>Unitário</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($_SESSION['carrinho'] as $item): ?>
+                <?php $sub = $item['preco'] * $item['qtd']; $total += $sub; ?>
                 <tr>
-                    <th>Código</th>
-                    <th>Produto</th>
-                    <th>Preço unit.</th>
-                    <th>Qtd</th>
-                    <th>Subtotal</th>
-                    <th>Ação</th>
+                    <td><?= htmlspecialchars($item['nome']) ?></td>
+                    <td><?= $item['qtd'] ?></td>
+                    <td>R$ <?= number_format($item['preco'], 2, ',', '.') ?></td>
+                    <td>R$ <?= number_format($sub, 2, ',', '.') ?></td>
                 </tr>
-            </thead>
-            <tbody id="carrinho"></tbody>
-        </table>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
 
-        <div class="rodape">
-            <div>Total: R$ <span id="total">0,00</span></div>
-            <button type="button" onclick="finalizarVenda()">Finalizar Venda</button>
-        </div>
-    </div>
+    <h2>Total: R$ <?= number_format($total, 2, ',', '.') ?></h2>
 
-
-<?php include_once('../includes/footer.inc.php'); ?>
-
-<script>
-    let carrinho = [];
-    const inputCodigo = document.getElementById('codigo');
-    const msgEl = document.getElementById('msg');
-
-    function focarCodigo() {
-        inputCodigo.value = '';
-        inputCodigo.focus();
-    }
-
-    inputCodigo.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-            e.preventDefault();
-            buscarProduto();
-        }
-    });
-
-    async function buscarProduto() {
-        const codigo = inputCodigo.value.trim();
-        msgEl.textContent = '';
-        if (!codigo) return;
-
-        const resp = await fetch(`buscar_produto.php?codigo=${encodeURIComponent(codigo)}`);
-        const data = await resp.json();
-
-        if (data.erro) {
-            msgEl.textContent = data.erro;
-            focarCodigo();
-            return;
-        }
-
-        const existente = carrinho.find(item => item.id === data.id);
-        if (existente) {
-            existente.qtd += 1;
-        } else {
-            carrinho.push({
-                id: data.id,
-                codigo_barras: data.codigo_barras,
-                nome: data.nome,
-                preco: parseFloat(data.preco),
-                qtd: 1
-            });
-        }
-
-        renderizar();
-        focarCodigo();
-    }
-
-    function removerItem(index) {
-        carrinho.splice(index, 1);
-        renderizar();
-        focarCodigo();
-    }
-
-    function renderizar() {
-        const tbody = document.getElementById('carrinho');
-        tbody.innerHTML = '';
-        let total = 0;
-
-        carrinho.forEach((item, idx) => {
-            const subtotal = item.preco * item.qtd;
-            total += subtotal;
-            tbody.innerHTML += `
-          <tr>
-            <td>${item.codigo_barras}</td>
-            <td>${item.nome}</td>
-            <td>R$ ${item.preco.toFixed(2).replace('.', ',')}</td>
-            <td>${item.qtd}</td>
-            <td>R$ ${subtotal.toFixed(2).replace('.', ',')}</td>
-            <td><button type="button" onclick="removerItem(${idx})">Remover</button></td>
-          </tr>
-        `;
-        });
-
-        document.getElementById('total').textContent = total.toFixed(2).replace('.', ',');
-    }
-
-    async function finalizarVenda() {
-        if (carrinho.length === 0) {
-            msgEl.textContent = 'Adicione pelo menos um produto antes de finalizar.';
-            return;
-        }
-
-        const resp = await fetch('finalizar_venda.php', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ itens: carrinho })
-        });
-        const data = await resp.json();
-
-        if (data.erro) {
-            msgEl.textContent = data.erro;
-            return;
-        }
-
-        carrinho = [];
-        renderizar();
-        msgEl.style.color = '#1b5e20';
-        msgEl.textContent = `Venda #${data.venda_id} concluída! Total: R$ ${parseFloat(data.total).toFixed(2).replace('.', ',')}`;
-        focarCodigo();
-    }
-</script>
+    <?php if (!empty($_SESSION['carrinho'])): ?>
+        <form method="POST" action="finalizar_venda.php">
+            <button type="submit">Finalizar Venda</button>
+        </form>
+    <?php endif; ?>
+</body>
+</html>
