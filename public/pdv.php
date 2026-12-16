@@ -70,8 +70,6 @@
                     limparBusca();
                     return;
                 }
-                console.log("Antes de renderizarSugestoes = ");
-                console.log(produtos);
                 renderizarSugestoes(produtos);
             } catch (erro) {
                 console.error("Erro na requisição AJAX:", erro);
@@ -89,8 +87,11 @@
             prod.forEach((produto) => {
                 const div = document.createElement('div');
                 div.className = 'sugestao-item';
-                div.textContent = `${produto.codbar} - ${produto.descricao} (R$ ${parseFloat(produto.prevenda1).toFixed(2)})`;
+                const valor = parseFloat(String(produto.prevenda1 || 0).replace(',', '.')) || 0;
+                const precoFormatado = `R$ ${valor.toFixed(2).replace('.', ',')}`;
+                div.textContent = `${produto.codbar} - ${produto.descricao} - precoFormatado`;
                 div.onclick = () => {
+                    console.log("Clicou no produto");
                     adicionarAoCarrinho(produto);
                     limparBusca();
                 };
@@ -126,13 +127,17 @@
             carrinho.forEach((item, index) => {
                 const subtotal = item.preco * item.qtd;
                 total += subtotal;
+                
+                console.log("item.codbar" + item.codigo_barras);
+                console.log("item.descricao" + item.nome);
 
                 const tr = document.createElement('tr');
+                const valor = parseFloat(String(item.preco || 0).replace(',', '.')) || 0;
                 tr.innerHTML = `
-                    <td>${item.codbar}</td>
-                    <td>${item.descricao}</td>
+                    <td>${item.codigo_barras}</td>
+                    <td>${item.nome}</td>
                     <td>${item.qtd}</td>
-                    <td>R$ ${item.prevenda1.toFixed(2).replace('.', ',')}</td>
+                    <td>${valor.toFixed(2)}</td>
                     <td>R$ ${subtotal.toFixed(2).replace('.', ',')}</td>
                     <td><button onclick="removerItem(${index})">Cancelar</button></td>
                 `;
