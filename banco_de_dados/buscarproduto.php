@@ -26,4 +26,4 @@ if (!$produto) {
     exit;
 }
 
-echo json_encode($produto);
+echo json_encode([$produto]);

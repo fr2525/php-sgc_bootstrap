@@ -63,7 +63,6 @@
                 const url = `../banco_de_dados/buscarproduto.php?termo=${encodeURIComponent(termo)}`;
                 const resposta = await fetch(url);
                 const produtos = await resposta.json();
-                console.log(produtos);
 
                 // Se pressionou Enter (leitor de código de barras) e achou 1 exato, adiciona direto
                 if (e.key === 'Enter' && produtos.length === 1) {
@@ -71,7 +70,8 @@
                     limparBusca();
                     return;
                 }
-
+                console.log("Antes de renderizarSugestoes = ");
+                console.log(produtos);
                 renderizarSugestoes(produtos);
             } catch (erro) {
                 console.error("Erro na requisição AJAX:", erro);
@@ -79,19 +79,19 @@
         });
 
         function renderizarSugestoes(prod) {
-
+//            console.log("isArray(prod) = " + Array.isArray(prod));
             if (!Array.isArray(prod)) {
                 console.error("O PHP não retornou uma lista:", prod);
                 return;
             }
-
+            console.log("isArray(prod) = " + Array.isArray(prod));
             divSugestoes.innerHTML = '';
-            produtos.forEach(prod => {
+            prod.forEach((produto) => {
                 const div = document.createElement('div');
                 div.className = 'sugestao-item';
-                div.textContent = `${produtos.codbar} - ${produtos.descricao} (R$ ${parseFloat(produtos.prevenda1).toFixed(2)})`;
+                div.textContent = `${produto.codbar} - ${produto.descricao} (R$ ${parseFloat(produto.prevenda1).toFixed(2)})`;
                 div.onclick = () => {
-                    adicionarAoCarrinho(produtos);
+                    adicionarAoCarrinho(produto);
                     limparBusca();
                 };
                 divSugestoes.appendChild(div);
