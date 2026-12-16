@@ -53,15 +53,17 @@
         // Dispara busca AJAX ao digitar ou bipar código de barras
         campoBusca.addEventListener('keyup', async (e) => {
             const termo = campoBusca.value.trim();
-
+            
             if (termo.length < 2) {
                 divSugestoes.innerHTML = '';
                 return;
             }
 
             try {
-                const resposta = await fetch(`buscar_produto.php?termo=${encodeURIComponent(termo)}`);
+                const url = `../banco_de_dados/buscarproduto.php?termo=${encodeURIComponent(termo)}`;
+                const resposta = await fetch(url);
                 const produtos = await resposta.json();
+                console.log(produtos);
 
                 // Se pressionou Enter (leitor de código de barras) e achou 1 exato, adiciona direto
                 if (e.key === 'Enter' && produtos.length === 1) {
@@ -76,14 +78,20 @@
             }
         });
 
-        function renderizarSugestoes(produtos) {
+        function renderizarSugestoes(prod) {
+
+            if (!Array.isArray(prod)) {
+                console.error("O PHP não retornou uma lista:", prod);
+                return;
+            }
+
             divSugestoes.innerHTML = '';
             produtos.forEach(prod => {
                 const div = document.createElement('div');
                 div.className = 'sugestao-item';
-                div.textContent = `${prod.codigo_barras} - ${prod.nome} (R$ ${parseFloat(prod.preco).toFixed(2)})`;
+                div.textContent = `${produtos.codbar} - ${produtos.descricao} (R$ ${parseFloat(produtos.prevenda1).toFixed(2)})`;
                 div.onclick = () => {
-                    adicionarAoCarrinho(prod);
+                    adicionarAoCarrinho(produtos);
                     limparBusca();
                 };
                 divSugestoes.appendChild(div);
@@ -97,9 +105,9 @@
             } else {
                 carrinho.push({
                     id: produto.id,
-                    codigo_barras: produto.codigo_barras,
-                    nome: produto.nome,
-                    preco: parseFloat(produto.preco),
+                    codigo_barras: produto.codbar,
+                    nome: produto.descricao,
+                    preco: parseFloat(produto.prevenda1),
                     qtd: 1
                 });
             }
@@ -121,10 +129,10 @@
 
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
-                    <td>${item.codigo_barras}</td>
-                    <td>${item.nome}</td>
+                    <td>${item.codbar}</td>
+                    <td>${item.descricao}</td>
                     <td>${item.qtd}</td>
-                    <td>R$ ${item.preco.toFixed(2).replace('.', ',')}</td>
+                    <td>R$ ${item.prevenda1.toFixed(2).replace('.', ',')}</td>
                     <td>R$ ${subtotal.toFixed(2).replace('.', ',')}</td>
                     <td><button onclick="removerItem(${index})">Cancelar</button></td>
                 `;
